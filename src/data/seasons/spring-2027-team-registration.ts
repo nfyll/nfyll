@@ -1,8 +1,10 @@
 /**
  * Spring 2027 team registration — the facts and the words for /team-registration-2027.
  *
- * DRAFT FOR REVIEW. The page is not linked from anywhere, carries `noindex`, and shows
- * the "Draft for Review. Not published." ribbon unconditionally.
+ * Published 2026-11-25 (pull request 23). The page is linked from the Spring 2027 page
+ * (`src/pages/spring-2027.astro`), carries no `noindex` (the layout `src/layouts/Base.astro`
+ * sets none) and shows no draft ribbon. Its hero and closing card link to the registration
+ * app (`REGISTRATION_APP_URL`); the app itself says whether registration is open.
  *
  * Every word the page shows comes from this file, so the league president's edits are
  * made here and nowhere else:
@@ -17,6 +19,9 @@
  */
 
 import { formatSeasonDate } from './spring-2027';
+
+/** The production registration app (nfyll/platform `docs/ENVIRONMENTS.md`, "Production web address"). */
+export const REGISTRATION_APP_URL = 'https://register.nfyll.org/';
 
 /* ------------------------------------------------------------------ */
 /* Dates (date-only ISO strings, league dates in America/New_York)     */
@@ -133,8 +138,10 @@ export const PROPOSED = {
   heroHeading: 'Team Registration for Spring 2027',
   heroWhoRegisters: 'Each program (club) registers its teams with the league.',
   heroFamilies: 'Families register their players through their club.',
-  /** The disabled-looking notice shown until registration opens. Not a link. */
+  /** The notice shown beside the registration button. Not a link. */
   opensNotice: `Team registration opens ${longWithYear(D.registrationOpens)}.`,
+  /** The registration button in the hero and the closing card; links to REGISTRATION_APP_URL. */
+  registerLink: 'Register Your Teams →',
   heroFindClubLink: 'Families: Find Your Club →',
   heroDivisionsLink: 'See Divisions and Fees →',
 
@@ -201,7 +208,7 @@ export const PROPOSED = {
   withdrawHeading: 'Withdrawing a Team',
 
   // Closing card
-  closingHeading: `Registration Opens ${monthDay(D.registrationOpens)}`,
+  closingHeading: `Team Registration: ${monthDay(D.registrationOpens)} – ${monthDay(D.registrationCloses)}`,
   closingText: 'Team registration is online.',
   closingContact: 'Questions about team registration?',
   closingContactLink: 'Contact the league',
