@@ -13,7 +13,8 @@
  *   - PROPOSED: every other sentence, heading and label on the page. Each one is open
  *     for the league president to approve or change.
  *   - PROPOSED_OTHER_PAGES: the team-registration notices on the home page and the clubs
- *     page (added 2026-12-10). Also open for his approval.
+ *     page, and the divisions section on the Spring 2027 page (added 2026-12-10). Also open
+ *     for his approval.
  *
  * Facts (dates, divisions, fees) are the league president's decisions as encoded in the
  * league platform repository at commit 2cf136e: `packages/db/src/spring-2027.ts`
@@ -243,6 +244,22 @@ export const PROPOSED_OTHER_PAGES = {
   clubsLeadersText: `Each club registers its teams with the league. Team registration runs ${longWithYear(D.registrationOpens)} through ${longWithYear(D.registrationCloses)}.`,
   clubsLeadersNewClub: 'A club that is not yet a league member can apply through team registration.',
   clubsLeadersLink: 'Team Registration Details →',
+
+  // Added 2026-12-10, from the league president's pop-up answer "Claude adds the full table".
+  // Spring 2027 page (src/pages/spring-2027.astro): the divisions section after "Age Groups"
+  // and before "How to Sign Up". The table (from DIVISIONS, no fees) reuses the column labels
+  // and the "New division" tag from PROPOSED; APPROVED.newDivisionNote sits beneath it.
+  seasonDivisionsHeading: 'Spring 2027 Divisions',
+  seasonDivisionsLede: 'Each club registers its teams in these divisions. New divisions are marked in the table.',
+  seasonDivisionsCaption: 'Divisions by Age Group',
+  /** Links to the divisions and fees on /team-registration-2027. */
+  seasonDivisionsFeesLink: 'Team Fees and Registration →',
+
+  // Home page (src/pages/index.astro): one line in the banner beneath the hero, after the
+  // families line. Links to the divisions table on /spring-2027.
+  homeNewDivisionsText:
+    'Spring 2027 adds new divisions for girls, a 6U co-ed division, and new Boys 7v7 and Sixes formats. A new division needs at least four teams to go ahead.',
+  homeNewDivisionsLink: 'See All Divisions →',
 } as const;
 
 /** What a program enters for each team (PROPOSED wording; the list itself is decided). */
