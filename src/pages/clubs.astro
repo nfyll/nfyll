@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ClubGrid from '../components/ClubGrid.astro';
 import { clubCountWord, clubCountWordTitle } from '../data/clubs';
+import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
 ---
 <Base title="Member Clubs" active="/clubs">
   <section class="page-hero">
@@ -19,6 +20,13 @@ import { clubCountWord, clubCountWordTitle } from '../data/clubs';
       <h3>Want to play?</h3>
       <p>Registration is handled by the individual clubs, not by NFYLL directly. Pick the club closest to you (or whichever your friends play for) and contact them about their spring season.</p>
       <p style="margin-bottom: 0;">If you don't know which club covers your area, email <a href="mailto:board@nfyll.org">board@nfyll.org</a> and we'll point you to the right one.</p>
+    </aside>
+
+    <aside class="get-started-card club-leaders-card" aria-labelledby="club-leaders-title">
+      <h3 id="club-leaders-title">{W.clubsLeadersHeading}</h3>
+      <p>{W.clubsLeadersText}</p>
+      <p>{W.clubsLeadersNewClub}</p>
+      <p style="margin-bottom: 0;"><a href="/team-registration-2027">{W.clubsLeadersLink}</a></p>
     </aside>
   </div>
 </Base>
@@ -43,4 +51,6 @@ import { clubCountWord, clubCountWordTitle } from '../data/clubs';
   }
   .get-started-card h3 { margin: 0 0 0.5rem; color: var(--deep-river); }
   .get-started-card p { margin: 0 0 0.75rem; }
+  .club-leaders-card { margin-top: 1.25rem; border-left-color: var(--deep-river); }
+  .club-leaders-card a { font-weight: 600; }
 </style>

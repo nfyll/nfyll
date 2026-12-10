@@ -10,6 +10,7 @@ import {
   getSeasonSchedule,
 } from '../lib/leagueops';
 import { spring2027, formatSeasonDate, gameDayCount } from '../data/seasons/spring-2027';
+import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
 
 const active = await getActiveSeasons();
 const inSeason = active.length > 0;
@@ -56,7 +57,7 @@ const subhead = inSeason
           ) : (
             <>
               {announced ? (
-                <a class="btn btn-primary" href="/spring-2027">See the 2027 Season Dates →</a>
+                <a class="btn btn-primary" href="/team-registration-2027">{W.homeHeroButton}</a>
               ) : (
                 <a class="btn btn-primary" href="/schedule">Browse the 2026 Archive →</a>
               )}
@@ -71,15 +72,21 @@ const subhead = inSeason
     </div>
   </section>
 
-  {!inSeason && announced && (
+  {!inSeason && (
     <aside class="season-splash" aria-labelledby="season-splash-title">
       <div class="container season-splash-inner">
         <div class="season-splash-text">
-          <span class="season-splash-eyebrow">Just Announced</span>
-          <h2 id="season-splash-title">2027 Season Dates Released</h2>
-          <p>The Spring 2027 season starts {openingLong}.</p>
+          <span class="season-splash-eyebrow">{W.homeBannerEyebrow}</span>
+          <h2 id="season-splash-title">{W.homeBannerHeading}</h2>
+          <p>{W.homeBannerText}</p>
+          <p class="season-splash-sub">{W.homeBannerFamilies}</p>
         </div>
-        <a href="/spring-2027" class="season-splash-btn">Click Here for Full Schedule Details →</a>
+        <div class="season-splash-actions">
+          <a href="/team-registration-2027" class="season-splash-btn">{W.homeBannerButton}</a>
+          {announced && (
+            <a href="/spring-2027" class="season-splash-link">{W.homeSeasonDatesLink}</a>
+          )}
+        </div>
       </div>
     </aside>
   )}
@@ -277,8 +284,24 @@ const subhead = inSeason
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   }
   .season-splash-btn:hover { background: var(--ink); }
+  .season-splash p.season-splash-sub {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 0.5rem;
+  }
+  .season-splash-actions {
+    flex-shrink: 0;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0.75rem;
+  }
+  .season-splash-link {
+    color: var(--deep-river);
+    font-size: 0.95rem; font-weight: 600;
+  }
+  .season-splash-link:hover { color: var(--ink); }
   @media (max-width: 820px) {
     .season-splash-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-top: 2rem; padding-bottom: 2rem; }
+    .season-splash-actions { width: 100%; align-items: flex-start; }
     .season-splash-btn { width: 100%; text-align: center; box-sizing: border-box; }
   }
   @media (max-width: 600px) {

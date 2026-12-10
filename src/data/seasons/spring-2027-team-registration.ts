@@ -12,6 +12,8 @@
  *     character; do not edit them without a new approval.
  *   - PROPOSED: every other sentence, heading and label on the page. Each one is open
  *     for the league president to approve or change.
+ *   - PROPOSED_OTHER_PAGES: the team-registration notices on the home page and the clubs
+ *     page (added 2026-12-10). Also open for his approval.
  *
  * Facts (dates, divisions, fees) are the league president's decisions as encoded in the
  * league platform repository at commit 2cf136e: `packages/db/src/spring-2027.ts`
@@ -212,6 +214,35 @@ export const PROPOSED = {
   closingText: 'Team registration is online.',
   closingContact: 'Questions about team registration?',
   closingContactLink: 'Contact the league',
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* PROPOSED wording on other pages — the home page and the clubs page   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Added 2026-12-10 from the league president's decisions of that morning: the home page
+ * leads with team registration, and the clubs page carries a short note for club leaders.
+ * New copy says "club" and "clubs" (his words: "Member Clubs and Clubs is actually clearer
+ * wording"). Every date comes from TEAM_REGISTRATION_DATES. Each line is open for him to
+ * approve or change.
+ */
+export const PROPOSED_OTHER_PAGES = {
+  // Home page (src/pages/index.astro): the hero button and the banner beneath the hero
+  homeHeroButton: 'Spring 2027 Team Registration →',
+  homeBannerEyebrow: 'Spring 2027',
+  homeBannerHeading: `Team Registration: ${monthDay(D.registrationOpens)} – ${monthDay(D.registrationCloses)}`,
+  homeBannerText: `Each club registers its teams with the league. Team registration runs ${longWithYear(D.registrationOpens)} through ${longWithYear(D.registrationCloses)}.`,
+  homeBannerFamilies: 'Families register their players through their club.',
+  homeBannerButton: 'Team Registration Details →',
+  /** The smaller link to /spring-2027 kept in the banner. */
+  homeSeasonDatesLink: 'See the 2027 Season Dates →',
+
+  // Clubs page (src/pages/clubs.astro): the note for club leaders, after the families card
+  clubsLeadersHeading: 'For Club Leaders',
+  clubsLeadersText: `Each club registers its teams with the league. Team registration runs ${longWithYear(D.registrationOpens)} through ${longWithYear(D.registrationCloses)}.`,
+  clubsLeadersNewClub: 'A club that is not yet a league member can apply through team registration.',
+  clubsLeadersLink: 'Team Registration Details →',
 } as const;
 
 /** What a program enters for each team (PROPOSED wording; the list itself is decided). */
