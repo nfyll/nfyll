@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import DivisionsTable from '../components/DivisionsTable.astro';
 import { clubCountWordTitle } from '../data/clubs';
+import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
 import { spring2027, formatSeasonDate, gameDayCount } from '../data/seasons/spring-2027';
 import { ageChartBirthYears, ageChartRows, nfyllAgeGroups, CUTOFF_YEAR, SEASON_YEAR, SCHOOL_YEAR_LABEL } from '../data/age-chart-2026-27';
 
@@ -163,6 +165,13 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
         </table>
       </div>
       <p class="fineprint">Based on the <a href="https://www.usalacrosse.com/game/age-verification">USA Lacrosse</a> Age Grouping Quick Reference Table.</p>
+    </section>
+
+    <section id="divisions" class="divisions">
+      <h2>{W.seasonDivisionsHeading}</h2>
+      <p class="lede">{W.seasonDivisionsLede}</p>
+      <DivisionsTable caption={W.seasonDivisionsCaption} showFees={false} />
+      <p class="divisions-link"><a class="btn btn-text" href="/team-registration-2027#divisions">{W.seasonDivisionsFeesLink}</a></p>
     </section>
 
     <section class="register">
@@ -372,6 +381,10 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
   .band-10U { background: #B02A37; color: #FFFFFF; }
   .band-8U { background: #663A96; color: #FFFFFF; }
   .band-6U { background: #F2C230; color: #103657; }
+
+  /* Divisions (the table and its note are styled in src/components/DivisionsTable.astro) */
+  .divisions { scroll-margin-top: 5rem; }
+  .divisions-link { margin: 0.6rem 0 0; }
 
   /* Register */
   .register { margin-top: 2.5rem; }

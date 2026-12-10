@@ -1,0 +1,125 @@
+---
+/*
+ * The Spring 2027 divisions table, rendered from DIVISIONS in
+ * src/data/seasons/spring-2027-team-registration.ts, with the approved four-team note beneath it.
+ *
+ * Used on /team-registration-2027 (with the Team Fee column) and on /spring-2027 (without it).
+ * Every word comes from the data file: the page passes the caption; the column labels and the
+ * "New division" tag are the PROPOSED labels the team-registration page has always used.
+ */
+import {
+  APPROVED,
+  DIVISIONS,
+  PROPOSED as P,
+  formatFee,
+} from '../data/seasons/spring-2027-team-registration';
+
+interface Props {
+  caption: string;
+  /** true shows the Team Fee column (team-registration page); false leaves fees out. */
+  showFees: boolean;
+}
+
+const { caption, showFees } = Astro.props;
+---
+<div class="fee-table-wrap">
+  <table class="fee-table">
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{P.colAgeGroup}</th>
+        <th scope="col">{P.colGrades}</th>
+        <th scope="col">{P.colPlayers}</th>
+        <th scope="col">{P.colFormat}</th>
+        {showFees && <th scope="col" class="num">{P.colFee}</th>}
+        <th scope="col">{P.colNote}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {DIVISIONS.map((d) => (
+        <tr class={d.standard ? '' : 'is-new'}>
+          <th scope="row" data-label={P.colAgeGroup}>{d.ageGroup}</th>
+          <td data-label={P.colGrades}>{d.grades}</td>
+          <td data-label={P.colPlayers}>{d.players}</td>
+          <td data-label={P.colFormat}>{d.format}</td>
+          {showFees && <td data-label={P.colFee} class="num">{formatFee(d.feeDollars)}</td>}
+          <td data-label={P.colNote} class={d.standard ? 'note-empty' : ''}>
+            {!d.standard && <span class="new-tag">{P.newDivisionTag}</span>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="new-division-note">{APPROVED.newDivisionNote}</p>
+
+<style>
+  .fee-table-wrap {
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    margin-top: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+  .fee-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  .fee-table caption {
+    caption-side: top; text-align: left;
+    padding: 0.8rem 1rem 0.4rem;
+    font-weight: 700; color: var(--deep-river);
+  }
+  .fee-table th, .fee-table td {
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+  }
+  .fee-table thead th { background: var(--sky-wash); color: var(--deep-river); font-size: 0.85rem; }
+  .fee-table tbody th { color: var(--deep-river); font-weight: 700; }
+  .fee-table tbody tr:last-child th, .fee-table tbody tr:last-child td { border-bottom: none; }
+  .fee-table .num { text-align: right; white-space: nowrap; }
+  .new-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.22rem 0.55rem; border-radius: 999px; white-space: nowrap;
+    background: var(--sand-gold-soft); color: var(--deep-river);
+    border: 1px solid rgba(16, 54, 87, 0.2);
+  }
+  .new-division-note {
+    margin: 0.9rem 0 0;
+    padding: 0.9rem 1rem;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-left: 3px solid var(--sand-gold);
+    border-radius: 8px;
+    max-width: 760px;
+  }
+
+  /* Phone: each row becomes a stacked card with its own labels. */
+  @media (max-width: 640px) {
+    .fee-table-wrap { background: transparent; border: none; box-shadow: none; }
+    .fee-table caption { padding: 0 0 0.6rem; }
+    .fee-table thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+    }
+    .fee-table, .fee-table tbody, .fee-table tr, .fee-table th, .fee-table td { display: block; }
+    .fee-table tbody tr {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+      padding: 0.35rem 0;
+      box-shadow: var(--shadow-card);
+    }
+    .fee-table tbody tr.is-new { border-left: 3px solid var(--sand-gold); }
+    .fee-table tbody th, .fee-table tbody td {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.35rem 0.9rem;
+      border-bottom: none;
+      text-align: right;
+    }
+    .fee-table tbody th::before, .fee-table tbody td::before {
+      content: attr(data-label);
+      color: var(--muted); font-weight: 600; font-size: 0.82rem; text-align: left;
+    }
+    .fee-table tbody td.note-empty { display: none; }
+  }
+</style>
