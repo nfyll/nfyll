@@ -51,7 +51,7 @@ export const clubs: ClubEntry[] = [
   { name: 'Jax Lax',                       town: 'Jacksonville, FL',      logo: jaxLax,       url: 'https://jaxlax.leagueapps.com/' },
   { name: 'NPAA Panthers',                 town: 'Ponte Vedra, FL',       logo: npaaPanthers, url: 'https://www.npaalacrosse.com/' },
   { name: 'Ponte Vedra Riptide Lacrosse',  town: 'Ponte Vedra, FL',       logo: ponteVedra,   url: 'https://www.pontevedralax.com/' },
-  { name: 'Redhawks',                      town: 'Gainesville, FL',       logo: redhawks,     url: 'https://www.gainesvilleyouthlax.com/' },
+  { name: 'RedHawks',                      town: 'Gainesville, FL',       logo: redhawks,     url: 'https://www.gainesvilleyouthlax.com/' },
 ];
 
 /** How many member clubs there are. Derived — never edit by hand. */
