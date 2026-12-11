@@ -112,12 +112,18 @@ export const APPROVED = {
    */
   newDivisionNote:
     'New division. Each division requires at least 4 teams in order to go ahead. The league confirms two weeks before the first game. If it does not go ahead, your team can move to another division or get a full refund.',
-  /** Platform `NEW_PROGRAM_NOTE`. Approved 2026-11-22. */
+  /**
+   * Platform `NEW_PROGRAM_NOTE`. Approved 2026-11-22; this form ("clubs" in place of
+   * "programs") approved by the league president 2026-12-11.
+   */
   newProgramNote:
-    'All new programs are subject to board review and approval. If a new program is not approved, its payment is refunded in full.',
-  /** Platform `CERTIFICATION_AT_REGISTRATION`. Approved 2026-11-22. */
+    'All new clubs are subject to board review and approval. If a new club is not approved, its payment is refunded in full.',
+  /**
+   * Platform `CERTIFICATION_AT_REGISTRATION`. Approved 2026-11-22; this form ("this club" in
+   * place of "this program") approved by the league president 2026-12-11.
+   */
   certification:
-    'I certify that every coach and every player in this program will hold a current USA Lacrosse membership before taking part in any league event, and through the end of the season.',
+    'I certify that every coach and every player in this club will hold a current USA Lacrosse membership before taking part in any league event, and through the end of the season.',
   /**
    * Platform `WITHDRAWAL_REFUND_NOTE`. Approved 2026-11-24. Replaces the two PROPOSED withdrawal
    * sentences that spoke of the first game.
@@ -134,12 +140,12 @@ export const APPROVED = {
 export const PROPOSED = {
   // Browser tab and search description
   pageTitle: 'Spring 2027 team registration',
-  metaDescription: `How programs register their teams for the NFYLL Spring 2027 season. Team registration opens ${longWithYear(D.registrationOpens)}.`,
+  metaDescription: `How clubs register their teams for the NFYLL Spring 2027 season. Team registration opens ${longWithYear(D.registrationOpens)}.`,
 
   // Hero
   heroEyebrow: 'Spring 2027 · Team Registration',
   heroHeading: 'Team Registration for Spring 2027',
-  heroWhoRegisters: 'Each program (club) registers its teams with the league.',
+  heroWhoRegisters: 'Each club registers its teams with the league.',
   heroFamilies: 'Families register their players through their club.',
   /** The notice shown beside the registration button. Not a link. */
   opensNotice: `Team registration opens ${longWithYear(D.registrationOpens)}.`,
@@ -151,7 +157,7 @@ export const PROPOSED = {
   // At a glance
   glanceHeading: 'At a Glance',
   glanceOpensLabel: 'Registration Opens',
-  glanceOpensText: 'Programs register their teams online.',
+  glanceOpensText: 'Clubs register their teams online.',
   glanceClosesLabel: 'Registration Closes',
   glanceClosesText: 'The last day to register a team.',
   glanceNewDivisionsLabel: 'New Divisions',
@@ -193,13 +199,13 @@ export const PROPOSED = {
 
   // How registration works
   howHeading: 'How Team Registration Works',
-  stepProgramHeading: 'Choose Your Program',
+  stepProgramHeading: 'Choose Your Club',
   stepProgramText:
-    'Pick your program from the list. A program that is not yet a league member chooses "Create a New Program."',
+    'Pick your club from the list. A club that is not yet a league member chooses "Create a New Club."',
   stepTeamsHeading: 'Enter Each Team',
   stepTeamsText: 'For each team, you enter:',
   stepCertifyHeading: 'Certify USA Lacrosse Membership',
-  stepCertifyText: "Before paying, the program's leader will be asked to certify:",
+  stepCertifyText: "Before paying, the club's leader will be asked to certify:",
   stepPayHeading: 'Pay Online',
   stepPayText: 'Pay online by card or bank account when you register each team.',
   stepPayRegistered: 'A team is registered once payment is confirmed.',
@@ -262,7 +268,7 @@ export const PROPOSED_OTHER_PAGES = {
   homeNewDivisionsLink: 'See All Divisions →',
 } as const;
 
-/** What a program enters for each team (PROPOSED wording; the list itself is decided). */
+/** What a club enters for each team (PROPOSED wording; the list itself is decided). */
 export const TEAM_FIELDS: readonly string[] = [
   'Team name',
   'Division',
