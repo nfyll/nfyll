@@ -1,0 +1,237 @@
+---
+/*
+ * What the league offers in Spring 2027, as two blocks of equal weight: "Standard Divisions" and
+ * "New for Spring 2027". Rendered from DIVISIONS in src/data/seasons/spring-2027-team-registration.ts;
+ * no division, grade or format is typed here or in a page, so a change to DIVISIONS changes the cards.
+ *
+ * Used on the home page (with links) and at the top of the divisions section on /spring-2027
+ * (without them). No fees: fees appear only on /team-registration-2027.
+ *
+ * The new divisions are grouped into four cards: Girls, Co-ed, Boys 7v7 and Boys Sixes. The build
+ * stops with an error if a new division fits none of them, so no division can drop off the page.
+ *
+ * Headings: the page supplies the h2; the blocks are h3 and the cards h4.
+ */
+import {
+  APPROVED,
+  DIVISIONS,
+  PROPOSED_OTHER_PAGES as W,
+  type Division,
+} from '../data/seasons/spring-2027-team-registration';
+
+interface Props {
+  /** true adds the links to /spring-2027#divisions and /team-registration-2027#divisions. */
+  showLinks?: boolean;
+}
+
+const { showLinks = false } = Astro.props;
+
+interface Chip {
+  /** The age group, which picks the band colour. */
+  group: string;
+  text: string;
+}
+interface Card {
+  /** Shown before the title, inside the heading (standard cards: the age group). */
+  titleChip?: Chip;
+  title: string;
+  chips: Chip[];
+  detail?: string;
+}
+
+/** "8U, 12U and 14U" */
+const listWords = (items: string[]) =>
+  items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+
+const standard = DIVISIONS.filter((d) => d.standard);
+const added = DIVISIONS.filter((d) => !d.standard);
+
+const girls = added.filter((d) => d.players === 'Girls');
+const coed = added.filter((d) => d.players === 'Co-ed');
+const boys7v7 = added.filter((d) => d.players === 'Boys' && d.format === '7v7');
+const boysSixes = added.filter((d) => d.players === 'Boys' && d.format === 'Sixes');
+
+const grouped = new Set<Division>([...girls, ...coed, ...boys7v7, ...boysSixes]);
+const ungrouped = added.filter((d) => !grouped.has(d));
+if (ungrouped.length > 0) {
+  throw new Error(
+    `OfferingsOverview: new division(s) not shown on any card: ${ungrouped
+      .map((d) => `${d.ageGroup} ${d.players} ${d.format}`)
+      .join('; ')}. Add a card for them.`,
+  );
+}
+// The Co-ed card title names its age group; stop if the data no longer agrees with it.
+const coedGroups = [...new Set(coed.map((d) => d.ageGroup))];
+if (coedGroups.some((g) => !W.offersCoedTitle.startsWith(`${g} `))) {
+  throw new Error(`OfferingsOverview: the Co-ed title "${W.offersCoedTitle}" does not match the Co-ed age groups ${coedGroups.join(', ')}.`);
+}
+
+const standardCards: Card[] = standard.map((d) => ({
+  titleChip: { group: d.ageGroup, text: d.ageGroup },
+  title: `${d.players} ${d.format}`,
+  chips: [],
+  detail: d.grades,
+}));
+
+const coedGrades = [...new Set(coed.map((d) => d.grades))];
+const newCards: Card[] = [
+  {
+    title: W.offersGirlsTitle,
+    chips: girls.map((d) => ({ group: d.ageGroup, text: `${d.ageGroup} ${d.format}` })),
+  },
+  {
+    title: W.offersCoedTitle,
+    chips: coed.map((d) => ({ group: d.ageGroup, text: d.format })),
+    detail: coedGrades.join(', '),
+  },
+  {
+    title: W.offersBoys7v7Title,
+    chips: boys7v7.map((d) => ({ group: d.ageGroup, text: d.ageGroup })),
+  },
+  {
+    title: W.offersBoysSixesTitle,
+    chips: boysSixes.map((d) => ({ group: d.ageGroup, text: d.ageGroup })),
+  },
+].filter((c) => c.chips.length > 0);
+
+// Lets the two blocks share row lines on a wide screen, so the cards line up side by side.
+const cardRows = Math.ceil(Math.max(standardCards.length, newCards.length) / 2);
+const blocks = [
+  { key: 'standard', heading: W.offersStandardHeading, cards: standardCards },
+  { key: 'new', heading: W.offersNewHeading, cards: newCards },
+] as const;
+---
+<div class="offers" style={`--card-rows: ${cardRows}; --block-rows: ${cardRows + 2};`}>
+  {blocks.map((b) => (
+    <div class={`offers-block offers-${b.key}`}>
+      <h3>{b.heading}</h3>
+      {b.key === 'standard' ? (
+        <p class="offers-intro">{W.offersStandardText}</p>
+      ) : (
+        <p class="offers-intro offers-note">{APPROVED.newDivisionNote}</p>
+      )}
+      <ul class="offers-cards">
+        {b.cards.map((c) => (
+          <li class="offer-card">
+            <h4 class="offer-title">
+              {c.titleChip && <span class={`chip band-${c.titleChip.group}`}>{c.titleChip.text}</span>}
+              {c.title}
+            </h4>
+            {(c.chips.length > 0 || c.detail) && (
+              <div class="offer-meta">
+                {c.chips.length > 0 && (
+                  <ul class="chips">
+                    {c.chips.map((ch) => <li class={`chip band-${ch.group}`}>{ch.text}</li>)}
+                  </ul>
+                )}
+                {c.detail && <span class="offer-detail">{c.detail}</span>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+{showLinks && (
+  <p class="offers-links">
+    <a href="/spring-2027#divisions">{W.homeNewDivisionsLink}</a>
+    <a href="/team-registration-2027#divisions">{W.seasonDivisionsFeesLink}</a>
+  </p>
+)}
+
+<style>
+  .offers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin: 1.25rem 0 0;
+  }
+  .offers-block { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+
+  /* Wide screen: the blocks side by side, sharing rows so headings, intros and cards line up. */
+  @media (min-width: 900px) {
+    .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    @supports (grid-template-rows: subgrid) {
+      .offers {
+        grid-template-rows: auto auto repeat(var(--card-rows), auto);
+        row-gap: 0.9rem;
+      }
+      .offers-block {
+        display: grid;
+        grid-row: span var(--block-rows);
+        grid-template-rows: subgrid;
+      }
+      .offers-cards { grid-row: span var(--card-rows); grid-template-rows: subgrid; }
+    }
+  }
+
+  /* Both block headings: same size, same weight; only the accent colour differs. */
+  .offers-block h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    padding-bottom: 0.45rem;
+    border-bottom: 4px solid var(--river-blue);
+  }
+  .offers-new h3 { border-bottom-color: var(--sunshine); }
+
+  /* Body size, full contrast, in both blocks. */
+  .offers-intro { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.55; }
+  .offers-note {
+    background: var(--white);
+    border: 2px solid var(--sunshine);
+    border-left-width: 6px;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+  }
+
+  .offers-cards {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  @media (min-width: 520px) { .offers-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .offer-card {
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--river-blue);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 0.55rem;
+  }
+  @media (min-width: 520px) { .offer-card { min-height: 7rem; } }
+  .offers-new .offer-card { border-top-color: var(--sunshine); }
+
+  .offer-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem; font-weight: 700; line-height: 1.25;
+    color: var(--deep-river);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  }
+  .offer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem; }
+  .offer-detail { color: var(--ink); font-size: 1rem; }
+
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem; font-weight: 700; line-height: 1.3;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  /* Age-group band colours, as on /spring-2027 (src/pages/spring-2027.astro). All meet WCAG AA. */
+  .band-14U { background: #1D4E89; color: #FFFFFF; }
+  .band-12U { background: #1B7340; color: #FFFFFF; }
+  .band-10U { background: #B02A37; color: #FFFFFF; }
+  .band-8U { background: #663A96; color: #FFFFFF; }
+  .band-6U { background: #F2C230; color: #103657; }
+
+  .offers-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 1.25rem 0 0; }
+  .offers-links a { color: var(--river-blue); font-weight: 600; text-decoration: none; padding: 0.35rem 0; }
+  .offers-links a:hover { color: var(--sunshine); text-decoration: underline; }
+</style>

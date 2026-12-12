@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import DivisionsTable from '../components/DivisionsTable.astro';
+import OfferingsOverview from '../components/OfferingsOverview.astro';
 import { clubCountWordTitle } from '../data/clubs';
 import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
 import { spring2027, formatSeasonDate, gameDayCount } from '../data/seasons/spring-2027';
@@ -170,7 +171,9 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
     <section id="divisions" class="divisions">
       <h2>{W.seasonDivisionsHeading}</h2>
       <p class="lede">{W.seasonDivisionsLede}</p>
-      <DivisionsTable caption={W.seasonDivisionsCaption} showFees={false} />
+      <OfferingsOverview />
+      <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={false} />
+      <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={false} />
       <p class="divisions-link"><a class="btn btn-text" href="/team-registration-2027#divisions">{W.seasonDivisionsFeesLink}</a></p>
     </section>
 
@@ -382,7 +385,8 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
   .band-8U { background: #663A96; color: #FFFFFF; }
   .band-6U { background: #F2C230; color: #103657; }
 
-  /* Divisions (the table and its note are styled in src/components/DivisionsTable.astro) */
+  /* Divisions (the blocks are styled in src/components/OfferingsOverview.astro, the tables in
+     src/components/DivisionsTable.astro) */
   .divisions { scroll-margin-top: 5rem; }
   .divisions-link { margin: 0.6rem 0 0; }
 
