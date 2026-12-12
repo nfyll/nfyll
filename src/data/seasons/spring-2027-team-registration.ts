@@ -13,7 +13,8 @@
  *   - PROPOSED: every other sentence, heading and label on the page. Each one is open
  *     for the league president to approve or change.
  *   - PROPOSED_OTHER_PAGES: the team-registration notices on the home page and the clubs
- *     page, and the divisions section on the Spring 2027 page (added 2026-12-10). Also open
+ *     page, and the divisions section on the Spring 2027 page (added 2026-12-10); the
+ *     "What We Offer in Spring 2027" section on the home page (added 2026-12-12). Also open
  *     for his approval.
  *
  * Facts (dates, divisions, fees) are the league president's decisions as encoded in the
@@ -108,7 +109,9 @@ export const formatFee = (dollars: number) => `$${dollars.toLocaleString('en-US'
 export const APPROVED = {
   /**
    * Platform `MIN_TEAMS_NOTE`. Approved 2026-11-22; this text approved again 2026-11-23,
-   * replacing the 2026-11-22 note. Shown once, beneath the divisions table.
+   * replacing the 2026-11-22 note. Shown at normal body size in a bordered callout: under the
+   * "New for Spring 2027" heading of OfferingsOverview (home page, /spring-2027), and above the
+   * new-divisions table on /team-registration-2027. Never in small type.
    */
   newDivisionNote:
     'New division. Each division requires at least 4 teams in order to go ahead. The league confirms two weeks before the first game. If it does not go ahead, your team can move to another division or get a full refund.',
@@ -180,14 +183,11 @@ export const PROPOSED = {
   // Divisions and fees
   divisionsHeading: 'Divisions and Team Fees',
   divisionsLede: 'Fees are per team. Pick a division for each team you register.',
-  tableCaption: 'Spring 2027 divisions and team fees',
   colAgeGroup: 'Age Group',
   colGrades: 'Grades',
   colPlayers: 'Boys / Girls / Co-ed',
   colFormat: 'Format',
   colFee: 'Team Fee',
-  colNote: 'Note',
-  newDivisionTag: 'New division',
 
   // Playing rules
   rulesHeading: 'Before You Pick a Division',
@@ -251,21 +251,37 @@ export const PROPOSED_OTHER_PAGES = {
   clubsLeadersNewClub: 'A club that is not yet a league member can apply through team registration.',
   clubsLeadersLink: 'Team Registration Details →',
 
+  // Added 2026-12-12, from the league president's words of that day: "programs offered is not
+  // clear. Standard programming is visible but references to the new formats are hidden in the
+  // fine text. Need to correct that". Home page (src/pages/index.astro): a section directly after
+  // the banner beneath the hero, shown once the season is announced. The two blocks and their
+  // cards come from src/components/OfferingsOverview.astro (also used on /spring-2027); every
+  // division, grade and format in them is read from DIVISIONS. APPROVED.newDivisionNote sits
+  // under the "New for Spring 2027" heading at normal size.
+  homeOffersHeading: 'What We Offer in Spring 2027',
+  homeOffersLede: 'Every division below is open for team registration.',
+  offersStandardHeading: 'Standard Divisions',
+  offersStandardText: 'Offered every spring.',
+  offersNewHeading: 'New for Spring 2027',
+  offersGirlsTitle: 'Girls Divisions',
+  offersCoedTitle: '6U Co-ed',
+  offersBoys7v7Title: 'Boys 7v7',
+  offersBoysSixesTitle: 'Boys Sixes',
+  /** Links to the divisions on /spring-2027 (added 2026-12-10; moved from the banner 2026-12-12). */
+  homeNewDivisionsLink: 'See All Divisions →',
+  // The second link in the section is seasonDivisionsFeesLink, below.
+
   // Added 2026-12-10, from the league president's pop-up answer "Claude adds the full table".
   // Spring 2027 page (src/pages/spring-2027.astro): the divisions section after "Age Groups"
-  // and before "How to Sign Up". The table (from DIVISIONS, no fees) reuses the column labels
-  // and the "New division" tag from PROPOSED; APPROVED.newDivisionNote sits beneath it.
+  // and before "How to Sign Up". Since 2026-12-12: OfferingsOverview first, then two tables
+  // from DIVISIONS (no fees), standard divisions and new divisions. The captions are also used
+  // for the two tables (with fees) on /team-registration-2027.
   seasonDivisionsHeading: 'Spring 2027 Divisions',
-  seasonDivisionsLede: 'Each club registers its teams in these divisions. New divisions are marked in the table.',
-  seasonDivisionsCaption: 'Divisions by Age Group',
+  seasonDivisionsLede: 'Standard divisions are offered every spring. New divisions are listed in their own table.',
+  divisionsStandardCaption: 'Standard Divisions',
+  divisionsNewCaption: 'New Divisions for Spring 2027',
   /** Links to the divisions and fees on /team-registration-2027. */
   seasonDivisionsFeesLink: 'Team Fees and Registration →',
-
-  // Home page (src/pages/index.astro): one line in the banner beneath the hero, after the
-  // families line. Links to the divisions table on /spring-2027.
-  homeNewDivisionsText:
-    'Spring 2027 adds new divisions for girls, a 6U co-ed division, and new Boys 7v7 and Sixes formats. A new division needs at least four teams to go ahead.',
-  homeNewDivisionsLink: 'See All Divisions →',
 } as const;
 
 /** What a club enters for each team (PROPOSED wording; the list itself is decided). */

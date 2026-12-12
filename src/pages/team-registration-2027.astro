@@ -11,6 +11,7 @@ import { formatSeasonDate } from '../data/seasons/spring-2027';
 import {
   APPROVED,
   PROPOSED as P,
+  PROPOSED_OTHER_PAGES as W,
   REGISTRATION_APP_URL,
   TEAM_FIELDS,
   TEAM_REGISTRATION_DATES as D,
@@ -93,7 +94,8 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
     <section id="divisions" class="divisions">
       <h2>{P.divisionsHeading}</h2>
       <p class="lede">{P.divisionsLede}</p>
-      <DivisionsTable caption={P.tableCaption} showFees={true} />
+      <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={true} />
+      <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={true} showNote={true} />
     </section>
 
     <section class="rules">
@@ -290,7 +292,7 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
 
   /* Divisions and fees */
   .divisions { scroll-margin-top: 5rem; }
-  /* The table and its note are styled in src/components/DivisionsTable.astro. */
+  /* The two tables and the note above the new-divisions table are styled in src/components/DivisionsTable.astro. */
 
   /* Playing rules */
   .rules-list {
