@@ -1,0 +1,29 @@
+---
+/**
+ * The league's legal names, one per line, in this order:
+ *   the corporation, then its two fictitious names (DBAs) on Florida's register.
+ * Every place on the site that says WHO THE LEGAL ENTITY IS renders this one
+ * component, so the places cannot drift apart. The public name everywhere else
+ * (headings, titles, the logo line, body text) is "North Florida Lacrosse League".
+ * Size and colour come from the surrounding block.
+ */
+---
+<p class="legal-names">
+  <span>North Florida Lacrosse Inc.</span>
+  <span>DBA North Florida Lacrosse League</span>
+  <span>DBA North Florida Youth Lacrosse League</span>
+</p>
+
+<style>
+  .legal-names {
+    margin: 0 0 0.5rem;
+    overflow-wrap: break-word;
+  }
+  /* One name per line; on a narrow screen a long name wraps with a hanging
+     indent, so the wrapped part reads as the same line, not a fourth one. */
+  .legal-names span {
+    display: block;
+    padding-left: 1em;
+    text-indent: -1em;
+  }
+</style>
