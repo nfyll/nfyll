@@ -1,5 +1,6 @@
 ---
 import { clubCountWordTitle } from '../data/clubs';
+import LegalNames from '../components/LegalNames.astro';
 
 export interface Props {
   title?: string;
@@ -388,7 +389,8 @@ const navLinks: Array<{ href: string; label: string }> = [
       </a>
     </div>
     <div class="site-footer-legal">
-      © {new Date().getFullYear()} North Florida Lacrosse League · 501(c)(3) nonprofit · EIN 83-2612765
+      <LegalNames />
+      © {new Date().getFullYear()} · 501(c)(3) nonprofit · EIN 83-2612765
       {/* Ch. 496 F.S. (Solicitation of Contributions Act) requires the registration
           number AND this statement, in capital letters, on every solicitation,
           written confirmation, receipt, or reminder of a contribution. It lives in

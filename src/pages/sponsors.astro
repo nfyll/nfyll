@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import LegalNames from '../components/LegalNames.astro';
 import { clubCountWord } from '../data/clubs';
 ---
 <Base title="Sponsors" active="/sponsors">
@@ -88,7 +89,8 @@ import { clubCountWord } from '../data/clubs';
         that introduced this block. */}
     <aside class="legal-card">
       <h3>Sponsorships, donations, and your taxes</h3>
-      <p>The North Florida Lacrosse League operates as North Florida Lacrosse Inc., a 501(c)(3) public charity. <strong>Donations</strong> — a gift given with nothing expected in return — are tax-deductible as charitable contributions to the extent allowed by law.</p>
+      <LegalNames />
+      <p>North Florida Lacrosse Inc. is a 501(c)(3) public charity. <strong>Donations</strong> — a gift given with nothing expected in return — are tax-deductible as charitable contributions to the extent allowed by law.</p>
       <p><strong>Sponsorships are not the same thing.</strong> Every tier above returns something to you — field-side signage, logo placement, title billing — so a sponsorship is not a charitable gift to the extent of the value you receive back. Businesses more often deduct a sponsorship as an ordinary advertising or promotional expense instead, which is frequently the simpler and better treatment. Either way, we will send you a written acknowledgement describing what your sponsorship received in return, so your accountant can characterize it correctly.</p>
       <p><strong>In-kind support</strong> follows the same rule: it counts as a contribution only to the extent it exceeds the value of anything returned to you.</p>
       <p class="legal-meta">The North Florida Lacrosse League is not a tax advisor — check with yours about your own return.</p>
