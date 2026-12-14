@@ -43,8 +43,8 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
   <div class="container">
     <section class="glance" aria-label="Season at a glance">
       <div class="glance-card">
-        <span class="glance-eyebrow">Practices</span>
-        <h3>Week of {short(s.practicesWeekOf)}</h3>
+        <span class="glance-eyebrow">Suggested Practice Start</span>
+        <h3>{short(s.practicesWeekOf)}</h3>
         <p>Clubs set their own practice schedules. Check with your club for days and fields.</p>
       </div>
       <div class="glance-card">
@@ -95,7 +95,7 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
         <div class="why-card">
           <h3>A Later Start</h3>
           <p>
-            Clubs asked for a start after winter flag football wraps up. Practices begin the week of
+            Clubs asked for a start after winter flag football wraps up. The suggested practice start is
             {short(s.practicesWeekOf)} and the first games are {short(s.openingDay)}.
           </p>
         </div>

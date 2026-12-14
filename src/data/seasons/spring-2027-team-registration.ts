@@ -35,7 +35,7 @@ export const TEAM_REGISTRATION_DATES = {
   registrationOpens: '2027-01-04', // Monday
   registrationCloses: '2027-02-17', // Wednesday
   newDivisionsConfirmedBy: '2027-02-20', // Saturday, two weeks before the first game
-  practicesWeekOf: '2027-02-22', // Monday of the week practices start
+  practicesWeekOf: '2027-02-22', // the suggested practice start (clubs set their own schedules)
   scheduleOutBy: '2027-02-26', // Friday
   openingDay: '2027-03-06', // Saturday, the first game
   jamboree: '2027-05-08', // Saturday, the last game day
@@ -173,8 +173,8 @@ export const PROPOSED = {
   dateOpens: 'Team registration opens',
   dateCloses: 'Team registration closes',
   dateNewDivisions: 'The league confirms new divisions',
-  datePractices: 'Practices start',
-  datePracticesMeta: `Week of ${long(D.practicesWeekOf)}`,
+  datePractices: 'Suggested practice start',
+  datePracticesMeta: long(D.practicesWeekOf),
   dateSchedule: 'Game schedule out',
   dateScheduleMeta: `By ${long(D.scheduleOutBy)}`,
   dateOpeningDay: 'Opening day',
