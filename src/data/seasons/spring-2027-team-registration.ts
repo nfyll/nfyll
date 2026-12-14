@@ -143,7 +143,7 @@ export const APPROVED = {
 export const PROPOSED = {
   // Browser tab and search description
   pageTitle: 'Spring 2027 team registration',
-  metaDescription: `How clubs register their teams for the NFYLL Spring 2027 season. Team registration opens ${longWithYear(D.registrationOpens)}.`,
+  metaDescription: `How clubs register their teams for the North Florida Lacrosse League Spring 2027 season. Team registration opens ${longWithYear(D.registrationOpens)}.`,
 
   // Hero
   heroEyebrow: 'Spring 2027 · Team Registration',

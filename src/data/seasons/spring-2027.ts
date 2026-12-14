@@ -20,7 +20,7 @@ export interface SeasonDay {
 
 export const spring2027 = {
   draft: false,
-  name: 'NFYLL Spring 2027',
+  name: 'Spring 2027',
   practicesWeekOf: '2027-02-22',
   openingDay: '2027-03-06',
   jamboree: '2027-05-08',

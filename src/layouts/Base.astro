@@ -10,8 +10,8 @@ export interface Props {
 
 const { title, description, active = '/', ogImage = '/og-card.png' } = Astro.props;
 const fullTitle = title
-  ? `${title} — NFYLL`
-  : 'North Florida Youth Lacrosse League';
+  ? `${title} — North Florida Lacrosse League`
+  : 'North Florida Lacrosse League';
 const desc =
   description ??
   `Youth lacrosse for boys and girls, grades PK–8, across northeast Florida. ${clubCountWordTitle} member clubs. One Saturday-morning venue. One spring season a year.`;
@@ -40,8 +40,8 @@ const navLinks: Array<{ href: string; label: string }> = [
   <meta property="og:image" content={ogImageUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="NFYLL logo — North Florida Youth Lacrosse League" />
-  <meta property="og:site_name" content="North Florida Youth Lacrosse League" />
+  <meta property="og:image:alt" content="North Florida Lacrosse League logo" />
+  <meta property="og:site_name" content="North Florida Lacrosse League" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={desc} />
@@ -57,8 +57,8 @@ const navLinks: Array<{ href: string; label: string }> = [
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
-    "name": "North Florida Youth Lacrosse League",
-    "alternateName": "NFYLL",
+    "name": "North Florida Lacrosse League",
+    "alternateName": ["North Florida Youth Lacrosse League", "NFYLL"],
     "url": "https://nfyll.org",
     "logo": "https://nfyll.org/logo.png",
     "email": "board@nfyll.org",
@@ -358,8 +358,7 @@ const navLinks: Array<{ href: string; label: string }> = [
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <h4>NFYLL</h4>
-        <p style="margin: 0 0 0.5rem; color: rgba(255,255,255,0.75);">North Florida Youth Lacrosse League</p>
+        <h4>North Florida Lacrosse League</h4>
         <p style="margin: 0; font-size: 0.8rem; color: rgba(255,255,255,0.55);">
           A 501(c)(3) nonprofit. Youth lacrosse for boys and girls, grades PK–8, across northeast Florida.
         </p>
@@ -389,7 +388,7 @@ const navLinks: Array<{ href: string; label: string }> = [
       </a>
     </div>
     <div class="site-footer-legal">
-      © {new Date().getFullYear()} North Florida Youth Lacrosse League · 501(c)(3) nonprofit · EIN 83-2612765
+      © {new Date().getFullYear()} North Florida Lacrosse League · 501(c)(3) nonprofit · EIN 83-2612765
       {/* Ch. 496 F.S. (Solicitation of Contributions Act) requires the registration
           number AND this statement, in capital letters, on every solicitation,
           written confirmation, receipt, or reminder of a contribution. It lives in
