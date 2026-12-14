@@ -6,7 +6,7 @@ import type { Season, Program, Game } from '../../../lib/leagueops';
 
 export const season: Season = {
   "slug": "spring-2026",
-  "name": "NFYLL Spring 2026",
+  "name": "Spring 2026",
   "startDate": "2026-02-28",
   "endDate": "2026-05-02",
   "status": "completed"
