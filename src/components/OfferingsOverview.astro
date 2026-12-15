@@ -43,6 +43,15 @@ interface Card {
 const listWords = (items: string[]) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
+/**
+ * A division's grades as a card shows them, so the words say it is a grade: "1st & 2nd" becomes
+ * "Grades 1st & 2nd" (the age chart's form, without its colon) and "Pre-K & K" becomes
+ * "Pre-K & Kindergarten". The data keeps "1st & 2nd": the divisions table shows it under its own
+ * "Grades" heading.
+ */
+const gradeWords = (grades: string) =>
+  /^\d/.test(grades) ? `Grades ${grades}` : grades.replace(/\bK$/, 'Kindergarten');
+
 const standard = DIVISIONS.filter((d) => d.standard);
 const added = DIVISIONS.filter((d) => !d.standard);
 
@@ -70,10 +79,10 @@ const standardCards: Card[] = standard.map((d) => ({
   titleChip: { group: d.ageGroup, text: d.ageGroup },
   title: `${d.players} ${d.format}`,
   chips: [],
-  detail: d.grades,
+  detail: gradeWords(d.grades),
 }));
 
-const coedGrades = [...new Set(coed.map((d) => d.grades))];
+const coedGrades = [...new Set(coed.map((d) => gradeWords(d.grades)))];
 const newCards: Card[] = [
   {
     title: W.offersGirlsTitle,

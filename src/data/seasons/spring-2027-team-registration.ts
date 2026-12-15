@@ -35,7 +35,7 @@ export const TEAM_REGISTRATION_DATES = {
   registrationOpens: '2027-01-04', // Monday
   registrationCloses: '2027-02-17', // Wednesday
   newDivisionsConfirmedBy: '2027-02-20', // Saturday, two weeks before the first game
-  practicesWeekOf: '2027-02-22', // Monday of the week practices start
+  practicesWeekOf: '2027-02-22', // the suggested practice start (clubs set their own schedules)
   scheduleOutBy: '2027-02-26', // Friday
   openingDay: '2027-03-06', // Saturday, the first game
   jamboree: '2027-05-08', // Saturday, the last game day
@@ -143,7 +143,7 @@ export const APPROVED = {
 export const PROPOSED = {
   // Browser tab and search description
   pageTitle: 'Spring 2027 team registration',
-  metaDescription: `How clubs register their teams for the NFYLL Spring 2027 season. Team registration opens ${longWithYear(D.registrationOpens)}.`,
+  metaDescription: `How clubs register their teams for the North Florida Lacrosse League Spring 2027 season. Team registration opens ${longWithYear(D.registrationOpens)}.`,
 
   // Hero
   heroEyebrow: 'Spring 2027 · Team Registration',
@@ -173,8 +173,8 @@ export const PROPOSED = {
   dateOpens: 'Team registration opens',
   dateCloses: 'Team registration closes',
   dateNewDivisions: 'The league confirms new divisions',
-  datePractices: 'Practices start',
-  datePracticesMeta: `Week of ${long(D.practicesWeekOf)}`,
+  datePractices: 'Suggested practice start',
+  datePracticesMeta: long(D.practicesWeekOf),
   dateSchedule: 'Game schedule out',
   dateScheduleMeta: `By ${long(D.scheduleOutBy)}`,
   dateOpeningDay: 'Opening day',
@@ -211,7 +211,6 @@ export const PROPOSED = {
   stepPayRegistered: 'A team is registered once payment is confirmed.',
   // PROPOSED, from the league president's words (2026-11-24): "Teams must be paid in order to be included in game schedule and confirmation of divisions".
   stepPayIncluded: 'Teams must be paid to be included in the confirmation of divisions and in the game schedule.',
-  stepPayFee: 'A processing fee applies to online payments.',
 
   // Withdrawing
   withdrawHeading: 'Withdrawing a Team',
