@@ -211,7 +211,6 @@ export const PROPOSED = {
   stepPayRegistered: 'A team is registered once payment is confirmed.',
   // PROPOSED, from the league president's words (2026-11-24): "Teams must be paid in order to be included in game schedule and confirmation of divisions".
   stepPayIncluded: 'Teams must be paid to be included in the confirmation of divisions and in the game schedule.',
-  stepPayFee: 'A processing fee applies to online payments.',
 
   // Withdrawing
   withdrawHeading: 'Withdrawing a Team',
