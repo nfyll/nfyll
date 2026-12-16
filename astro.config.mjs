@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://nfyll.org',
+  site: 'https://northfloridalacrosse.com',
   trailingSlash: 'never',
   build: {
     format: 'file',

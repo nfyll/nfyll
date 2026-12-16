@@ -24,8 +24,8 @@
 
 import { formatSeasonDate } from './spring-2027';
 
-/** The production registration app (nfyll/platform `docs/ENVIRONMENTS.md`, "Production web address"). */
-export const REGISTRATION_APP_URL = 'https://register.nfyll.org/';
+/** The production registration app (nfyll/platform `docs/DOMAIN-MOVE.md`: its address from 2026-12-17). */
+export const REGISTRATION_APP_URL = 'https://register.northfloridalacrosse.com/';
 
 /* ------------------------------------------------------------------ */
 /* Dates (date-only ISO strings, league dates in America/New_York)     */
