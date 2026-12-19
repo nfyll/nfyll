@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy" active="/privacy">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Privacy</h1>
+      <p class="lede">North Florida Lacrosse League — the NF LAX app and the league's registration website. Updated December 19, 2026.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="policy">
+      <p>The North Florida Lacrosse League ("the league") runs the NF LAX app and the league's registration website. This page says what they hold about you, why, who sees it, how long it is kept and how to have it deleted.</p>
+
+      <h2>Looking at the schedule</h2>
+      <p>You can look at the game schedule in the app without signing in. The app asks you for nothing to do so: no account, name, e-mail address or location.</p>
+      <p>The app has no advertising, no analytics and no tracking, and it does not ask for your location, contacts, photos, camera or microphone.</p>
+      <p>Like any website, the league's service is hosted by a provider (Microsoft Azure) whose logs record technical details of each request, such as its time and what was asked for, so that the service can be kept working.</p>
+
+      <h2>Signing in (league staff, game-day staff and club leaders)</h2>
+      <p>League staff, game-day staff and club leaders sign in with their e-mail address. The league sends a six-digit code to that address; there is no password. The code works for 10 minutes and the league keeps only a scrambled (hashed) form of it.</p>
+      <p>To stop anyone from flooding an address with codes, the league keeps, with each code it sends, a scrambled form of the internet address the request came from. It cannot be turned back into the internet address.</p>
+      <p>When you sign in, the league keeps a sign-in session for you: a scrambled form of its key, when it was last used, and the name of the app or browser it was opened in. A session ends 30 days after it was last used, or when you sign out. In the app, your sign-in is kept on your phone.</p>
+      <p>The league sends the codes through an e-mail service that delivers them for the league.</p>
+
+      <h2>A club's registration (on the website)</h2>
+      <p>A club's leader registers the club's teams on the website. For each team the league keeps the head coach's and any assistant coaches' names, e-mail addresses and phone numbers. For each player on a team's roster the league keeps their USA Lacrosse membership ID, first and last name and date of birth, and, if given, their ZIP code, e-mail address and jersey number.</p>
+      <p>Team fees are paid on Stripe's payment page. Card and bank details are typed into Stripe's page and never reach the league; the league keeps the amount, whether it was a card or a bank payment, whether it went through, and Stripe's reference for it.</p>
+      <p>The league uses these details to run the season: to register teams, to check that each player may play, to enter each player's participation with USA Lacrosse, to make the schedule, and to reach coaches about league business.</p>
+
+      <h2>Game day (in the app and on the website)</h2>
+      <p>On game day, league staff and game-day staff record each game's status, weather holds, when each team and the referees arrived, a game's record (its score, kept for the league only, and a note) and, when something happens, an incident report in their own words. A weather hold, a game's record and an incident report are kept with the account of the person who entered them.</p>
+
+      <h2>Who sees what</h2>
+      <p>Anyone can see the published schedule: each game's day, time, venue and field, division, status, and the two teams' public names (the club's short name, the division and the team's name). No person's name or contact is on it.</p>
+      <p>A club's leader sees their own club's registration, teams and rosters. The league's admins see what the league holds, to run the season. Game-day staff see what they need on game day.</p>
+      <p>The league enters each player's participation in USA Lacrosse's own system, by membership ID. Apart from that, the league shares these details only with the services that run the league's site for it (hosting, the e-mail service and Stripe). The league sells nothing and gives nothing to advertisers.</p>
+
+      <h2>How long it is kept</h2>
+      <p>A club's registration, teams, rosters and payments, and the records of game day, are kept for seven years after the end of the season they belong to, and are then deleted. A sign-in code works for 10 minutes; the record that it was sent is kept until the account is deleted. Session records are kept after the session ends. The seven years do not yet cover these, which are kept for now with no end date: the records of sign-in codes and of ended sessions; an account, until the person deletes it; the league's list of referees and their contact details; and the league's log of changes to accounts, clubs, fields and referees, which names the account that made each change.</p>
+
+      <h2>Deleting your account and your details</h2>
+      <p>A person who signs in can delete their account in the app or on the website: "My account", then "Delete my account". This erases the e-mail address and name the account holds, signs the account out everywhere and deletes its sign-in codes. A club's registration, teams, rosters and payments stay with the league, because they belong to the club, not to the person. Signing in again later makes a new account.</p>
+      <p>To have a coach's or player's details corrected or removed, ask the club's leader, or write to the league.</p>
+
+      <h2>Children</h2>
+      <p>The app is for parents, coaches and league staff; it is not made for children. Players' details, children's included, are given by their club's leader to register teams, and are never shown on the public schedule.</p>
+
+      <h2>Questions</h2>
+      <p>Write to the league at <a href="mailto:info@nfyll.org">info@nfyll.org</a>. If this page changes, the date at the top changes.</p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .page-hero {
+    background: var(--sky-wash);
+    border-bottom: 1px solid var(--hairline);
+    padding: 2.5rem 0 2rem;
+  }
+  .page-hero h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.4rem 0 0.75rem; }
+  .lede { color: var(--ink); font-size: 1rem; max-width: 720px; }
+
+  .policy { max-width: 720px; margin: 2rem 0 3rem; }
+  .policy h2 { margin: 2rem 0 0.75rem; color: var(--deep-river); }
+  .policy p { margin: 0 0 1rem; font-size: 0.95rem; }
+</style>
