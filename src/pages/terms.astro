@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Terms of Service" active="/terms">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Terms of Service</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="policy">
+      <h2>SMS Terms</h2>
+      <p>North Florida Lacrosse League (North Florida Lacrosse Inc.) sends game notices by text, signed "NF LAX", to people who asked for them on the "Get league texts" form on this website or in the NF LAX app.</p>
+      <p>Texts are schedule changes, cancellations and weather delays, and safety notices for the teams you picked. Message frequency varies. Message and data rates may apply.</p>
+      <p>Reply STOP to stop. Reply HELP for help, or e-mail info@nfyll.org.</p>
+      <p>Signing up is optional. It is not required to register or to play. Carriers are not liable for delayed or undelivered messages.</p>
+      <p>How we handle your information: <a href="/privacy">northfloridalacrosse.com/privacy</a></p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .page-hero {
+    background: var(--sky-wash);
+    border-bottom: 1px solid var(--hairline);
+    padding: 2.5rem 0 2rem;
+  }
+  .page-hero h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.4rem 0 0.75rem; }
+
+  .policy { max-width: 720px; margin: 2rem 0 3rem; }
+  .policy h2 { margin: 2rem 0 0.75rem; color: var(--deep-river); }
+  .policy p { margin: 0 0 1rem; font-size: 0.95rem; }
+</style>
