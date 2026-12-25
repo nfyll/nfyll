@@ -19,8 +19,8 @@
   Schedule page say nothing of an app (`grep -rn -i "app store\|google play\|NF LAX" src`: those
   two pages only).
 - [V, read 2026-12-24] The app is not in either store yet: Apple's public lookup for the app's
-  identifier answers no result, and the Play page for it answers 404. Version 1.0 is with both
-  stores' review (nfyll/platform `docs/STORE-REVIEW.md`).
+  identifier answers no result, and the Play page for it answers 404. Version 1.0 was sent to
+  both stores on 2026-12-21 and neither has released it (the orchestrator's record).
 - [V] The store listing's support address is this site's home page (nfyll/platform
   `docs/cards/20261215-mobile/STORE-LISTING.md:25`), so a person who taps "Support" in a store
   lands here, on a page that does not mention the app.
