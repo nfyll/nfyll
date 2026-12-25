@@ -27,6 +27,9 @@ import { formatSeasonDate } from './spring-2027';
 /** The production registration app (nfyll/platform `docs/DOMAIN-MOVE.md`: its address from 2026-12-17). */
 export const REGISTRATION_APP_URL = 'https://register.northfloridalacrosse.com/';
 
+/** The live "Get league texts" sign-up form on the registration app (no sign-in). */
+export const TEXTS_SIGNUP_URL = `${REGISTRATION_APP_URL}#/texts`;
+
 /* ------------------------------------------------------------------ */
 /* Dates (date-only ISO strings, league dates in America/New_York)     */
 /* ------------------------------------------------------------------ */
