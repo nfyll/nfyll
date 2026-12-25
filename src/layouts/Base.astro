@@ -1,6 +1,7 @@
 ---
 import { clubCountWordTitle } from '../data/clubs';
 import LegalNames from '../components/LegalNames.astro';
+import { LEAGUE_CONTACT } from '../data/contact';
 
 export interface Props {
   title?: string;
@@ -62,7 +63,7 @@ const navLinks: Array<{ href: string; label: string }> = [
     "alternateName": ["North Florida Youth Lacrosse League", "NFYLL"],
     "url": "https://northfloridalacrosse.com",
     "logo": "https://northfloridalacrosse.com/logo.png",
-    "email": "board@nfyll.org",
+    "email": LEAGUE_CONTACT,
     "sport": "Lacrosse",
     "areaServed": "Northeast Florida",
     "nonprofitStatus": "Nonprofit501c3",
@@ -380,7 +381,7 @@ const navLinks: Array<{ href: string; label: string }> = [
         <ul>
           <li>Julington Creek Plantation Park</li>
           <li style="font-size: 0.8rem; color: rgba(255,255,255,0.55);">3060 Racetrack Rd · St. Johns, FL 32259</li>
-          <li style="margin-top: 0.5rem;"><a href="mailto:board@nfyll.org">board@nfyll.org</a></li>
+          <li style="margin-top: 0.5rem;"><a href={`mailto:${LEAGUE_CONTACT}`}>{LEAGUE_CONTACT}</a></li>
         </ul>
       </div>
     </div>
