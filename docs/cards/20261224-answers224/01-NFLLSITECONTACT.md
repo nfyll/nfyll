@@ -35,28 +35,31 @@
 1. **One constant**, `LEAGUE_CONTACT = "info@nfyll.org"`, in one small data file
    (`src/data/contact.ts`), so the address is typed once.
 2. **The six places above** use it: the address shown and the `mailto:` target become
-   `info@nfyll.org`. **No other character of any sentence changes**: "Email the board" on the
-   contact page stays as it reads; the sponsors link keeps its subject.
+   `info@nfyll.org`. **One heading changes, and no other character of any sentence**: the
+   contact page's card heading "Email the board" reads "Email the league" (the president's
+   answer Q227, 2026-12-24: "Change to "Email the league" (Recommended)"); the sponsors link
+   keeps its subject.
 3. **No other address changes.** The two officers' own addresses on the About page
-   (`src/pages/about.astro:99`, `:104`) are personal contact lines, not the board's address; they
-   stay (see the pull request's note for the orchestrator).
+   (`src/pages/about.astro:99`, `:104`) stay (Q227: "Leave the two officers' addresses
+   (Recommended)").
 
 ## Scope — may touch
 
 `src/layouts/Base.astro` (lines 65 and 383 only), `src/pages/about.astro` (line 107 only),
-`src/pages/clubs.astro` (line 22 only), `src/pages/contact.astro` (line 18 only),
+`src/pages/clubs.astro` (line 22 only), `src/pages/contact.astro` (lines 16 and 18 only),
 `src/pages/sponsors.astro` (line 58 only), `src/data/contact.ts` (new).
 
 ## Scope — must not touch
 
-Any word of any page. `privacy.astro` and `terms.astro` (approved and already right).
+Any other word of any page. `privacy.astro` and `terms.astro` (approved and already right).
 `README.md` (`NFLLSITEREADME`). Any mailbox, forward or mail record. No form.
 
 ## Checks
 
 `pnpm build` and `pnpm typecheck` pass. `grep -rn "board@nfyll" dist` prints nothing;
 `grep -c "info@nfyll.org"` finds the address on every built page's footer. Each changed page's
-text, with tags removed and the address taken out, is byte for byte what it was.
+text, with tags removed and the address taken out (and "Email the board" read as "Email the
+league"), is byte for byte what it was.
 
 ## Publishing
 
@@ -70,5 +73,5 @@ Every page of the league's site, the app and the store listing give one address,
 
 ## Left out on purpose
 
-Rewording "Email the board" (a word change: the president's, if he wants it). The officers'
-own addresses. Turning off the board's mailbox.
+Any other word of the contact page (a word change: the president's). The officers' own
+addresses (Q227). Turning off the board's mailbox.

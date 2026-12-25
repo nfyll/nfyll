@@ -7,7 +7,7 @@
 | For | **League texting**: families, coaches and Club leaders who want schedule changes and safety notices by text |
 | From | the end-to-end reading of 2026-12-24 (question D4); the league president's answer Q224 D4, 2026-12-24: "After carrier approval (Recommended)" |
 | Builder | Opus 5.5 · medium |
-| Waits on | **the carrier's approval of the league's texting registration**, recorded by the orchestrator; **`NFLLSITETEXTSLINK` merged** (`docs/cards/20261224-e2e/03-NFLLSITETEXTSLINK.md`, pull request 42: it makes the form's address constant this card reuses); **the words shown to the president first** (the answer's option said "words shown to Dave first"). Not open with `NFLLSITESCHEDULE` or `NFLLSITEGETAPP` (pull requests 40 and 41: the same Schedule page) |
+| Waits on | **the carrier's approval of the league's texting registration**, recorded by the orchestrator; **`NFLLSITETEXTSLINK` merged** (`docs/cards/20261224-e2e/03-NFLLSITETEXTSLINK.md`, pull request 42: it makes the form's address constant this card reuses); **the words shown to the president first** (the answer's option said the words are shown to the president first). Not open with `NFLLSITESCHEDULE` or `NFLLSITEGETAPP` (pull requests 40 and 41: the same Schedule page) |
 | Dated need | none; the day after the carrier approves |
 | Pull request body, first line | `Refs nfyll/platform#145 — NFLLSITETEXTSENTRY` |
 | Rules | `ORDER.md` beside this file |
