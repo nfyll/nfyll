@@ -90,7 +90,8 @@ const navLinks: Array<{ href: string; label: string }> = [
       --deep-river: #103657;          /* deep primary — footer, sticky surfaces */
       --sky-wash: #E8F0F7;            /* page background */
       --sky-wash-deep: #DFE9F2;       /* gradient pair for hero */
-      --sunshine: #F2823C;            /* accent — CTAs, dots, active nav */
+      --sunshine: #F2823C;            /* accent — borders, dots, decoration (not for text: 2.6:1 on white) */
+      --sunshine-deep: #A84A14;       /* the accent for text and behind white text — 5.7:1 on white, 5.0:1 on sky-wash (WCAG AA) */
       --sunshine-soft: rgba(242, 130, 60, 0.12);
       --sand-gold: #F4C24B;           /* secondary accent — off-season banner, sponsors */
       --sand-gold-soft: rgba(244, 194, 75, 0.18);
@@ -148,9 +149,9 @@ const navLinks: Array<{ href: string; label: string }> = [
       text-underline-offset: 2px;
       transition: color 0.15s;
     }
-    a:hover { color: var(--sunshine); }
+    a:hover { color: var(--sunshine-deep); }
     a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--sunshine);
+      outline: 2px solid var(--sunshine-deep);
       outline-offset: 2px;
       border-radius: 2px;
     }
@@ -174,8 +175,8 @@ const navLinks: Array<{ href: string; label: string }> = [
       color: var(--ink); text-decoration: none; font-weight: 500;
       font-size: 0.95rem;
     }
-    .site-header a.active { color: var(--sunshine); font-weight: 600; }
-    .site-header a:hover { color: var(--sunshine); }
+    .site-header a.active { color: var(--sunshine-deep); font-weight: 600; }
+    .site-header a:hover { color: var(--sunshine-deep); }
     .brand {
       display: inline-flex; align-items: center; gap: 0.65rem;
       font-family: Georgia, 'Times New Roman', serif;
@@ -247,7 +248,7 @@ const navLinks: Array<{ href: string; label: string }> = [
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--sunshine);
+      color: var(--sunshine-deep);
     }
 
     /* Footer */

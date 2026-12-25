@@ -226,10 +226,10 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
     border-radius: 6px;
     transition: background 0.15s, color 0.15s;
   }
-  a.btn-primary { background: var(--sunshine); color: var(--white); padding: 0.7rem 1.15rem; }
+  a.btn-primary { background: var(--sunshine-deep); color: var(--white); padding: 0.7rem 1.15rem; }
   a.btn-primary:hover { background: var(--river-blue); color: var(--white); }
   .btn-text { color: var(--river-blue); padding: 0.7rem 0; }
-  .btn-text:hover { color: var(--sunshine); }
+  .btn-text:hover { color: var(--sunshine-deep); }
 
   .lede { color: var(--muted); max-width: 680px; }
 
@@ -299,7 +299,7 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
   }
   .day-tag--game { background: rgba(27, 77, 126, 0.10); color: var(--river-blue); }
   .day-tag--dark { background: #EEF1F4; color: var(--muted); }
-  .day-tag--jamboree { background: var(--sunshine); color: var(--white); }
+  .day-tag--jamboree { background: var(--sunshine-deep); color: var(--white); }
 
   @media (max-width: 480px) {
     /* The row label already says what the day is; drop the pill so labels never wrap awkwardly. */
@@ -311,7 +311,7 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
   .day-row--dark .day-date { background: transparent; border: 1px dashed var(--hairline); color: var(--muted); }
   .day-row--dark .day-body strong { color: var(--muted); font-weight: 600; }
   .day-row--jamboree { background: var(--sunshine-soft); }
-  .day-row--jamboree .day-date { background: var(--sunshine); color: var(--white); }
+  .day-row--jamboree .day-date { background: var(--sunshine-deep); color: var(--white); }
 
   /* What is different */
   .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
