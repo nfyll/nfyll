@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ClubGrid from '../components/ClubGrid.astro';
 import { clubCountWord, clubCountWordTitle } from '../data/clubs';
 import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
+import { LEAGUE_CONTACT } from '../data/contact';
 ---
 <Base title="Member Clubs" active="/clubs">
   <section class="page-hero">
@@ -19,7 +20,7 @@ import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-regi
     <aside class="get-started-card">
       <h3>Want to play?</h3>
       <p>Registration is handled by the individual clubs, not by the North Florida Lacrosse League directly. Pick the club closest to you (or whichever your friends play for) and contact them about their spring season.</p>
-      <p style="margin-bottom: 0;">If you don't know which club covers your area, email <a href="mailto:board@nfyll.org">board@nfyll.org</a> and we'll point you to the right one.</p>
+      <p style="margin-bottom: 0;">If you don't know which club covers your area, email <a href={`mailto:${LEAGUE_CONTACT}`}>{LEAGUE_CONTACT}</a> and we'll point you to the right one.</p>
     </aside>
 
     <aside class="get-started-card club-leaders-card" aria-labelledby="club-leaders-title">
