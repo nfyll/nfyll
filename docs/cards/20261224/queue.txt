@@ -1,0 +1,3 @@
+# Cards that can start now (2026-12-24, main at 5eb6eee; pull request list read by REST: none open in nfyll/nfyll).
+# One card per line: path from docs/cards/, then card id. The schedule address is checked before publishing, not before building.
+20261224/01-NFLLSITESCHEDULE.md NFLLSITESCHEDULE
