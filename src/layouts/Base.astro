@@ -17,6 +17,10 @@ const desc =
   description ??
   `Youth lacrosse for boys and girls, grades PK–8, across northeast Florida. ${clubCountWordTitle} member clubs. One Saturday-morning venue. One spring season a year.`;
 const ogImageUrl = new URL(ogImage, Astro.url).href;
+// The page's own address, as the menu writes it: no trailing `.html`, and `/` for the home page.
+// (`build.format: 'file'` makes Astro.url.pathname end in `.html`.)
+const pagePath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+const pageUrl = new URL(pagePath, Astro.site).href;
 
 const navLinks: Array<{ href: string; label: string }> = [
   { href: '/', label: 'Home' },
@@ -37,7 +41,7 @@ const navLinks: Array<{ href: string; label: string }> = [
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={desc} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={Astro.url.href} />
+  <meta property="og:url" content={pageUrl} />
   <meta property="og:image" content={ogImageUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -47,9 +51,9 @@ const navLinks: Array<{ href: string; label: string }> = [
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={desc} />
   <meta name="twitter:image" content={ogImageUrl} />
-  <link rel="icon" type="image/png" href="/logo.png" />
-  <link rel="apple-touch-icon" href="/logo.png" />
-  <link rel="canonical" href={`https://northfloridalacrosse.com${Astro.url.pathname}`} />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href={pageUrl} />
   <!-- Self-host-friendly Google Fonts: Inter (body). Headings use Georgia, a system font. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
