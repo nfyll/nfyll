@@ -1,0 +1,6 @@
+# Cards that can start now (2026-12-24, main at 5eb6eee; pull requests read by REST: one open, 40, cards only).
+# One card per line: path from docs/cards/, then card id. No two lines change the same file. Rules: ORDER.md.
+20261224-e2e/01-NFLLSITE404.md NFLLSITE404
+20261224-e2e/02-NFLLSITECANONICAL.md NFLLSITECANONICAL
+20261224-e2e/03-NFLLSITETEXTSLINK.md NFLLSITETEXTSLINK
+20261224-e2e/04-NFLLSITEREADME.md NFLLSITEREADME
