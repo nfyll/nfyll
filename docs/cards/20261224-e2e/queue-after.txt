@@ -1,0 +1,9 @@
+# Every unmerged card of this set and what it waits on (2026-12-24, main at 5eb6eee).
+# Format: set: card id | for | state | waits on
+# Sets: e2e = this folder; dec24 = docs/cards/20261224/ (pull request 40, not merged when this was written).
+e2e: NFLLSITE404 | old or mistyped links | can start | nothing
+e2e: NFLLSITECANONICAL | search under the new name | can start | nothing
+e2e: NFLLSITETEXTSLINK | league texting | can start | nothing
+e2e: NFLLSITEREADME | the next reader | can start | nothing
+dec24: NFLLSITESCHEDULE | schedule due 2027-02-26 | can start | the schedule address answering (hand step L1), checked before publishing
+# After an answer from the league president (not yet cards): NFLLSITECONTACT (one contact address).
