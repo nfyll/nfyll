@@ -7,7 +7,7 @@
 | For | **Families finding the app before the first games, Sat 2027-03-06.** Today nothing on the site says where to get it |
 | From | the phone-app review of 2026-12-24 (report `FABLE-E2E-LEAGUE-PHONEAPP-20261224`), "install"; nfyll/platform `docs/cards/20261224-phoneapp/` (pull request 160 there) |
 | Builder | Opus 5.5 · high |
-| Waits on | **the app live in both stores**, checked by the orchestrator (the two public store pages answer), who then gives the builder the two store addresses; **the league president's approval of the words** before publishing. Not open with `NFLLSITESCHEDULE` (pull request 40: the same two pages) |
+| Waits on | **the app live in both stores**, checked by the orchestrator (the two public store pages answer), who then gives the builder the two store addresses; the league president's word to publish (the words themselves are approved: Q224 App D, 2026-12-24). Not open with `NFLLSITESCHEDULE` (pull request 40: the same two pages) |
 | Dated need | published by Fri 2027-02-26, with the schedule |
 | Pull request body, first line | `Refs nfyll/infra#26 — NFLLSITEGETAPP` |
 | Rules | `ORDER.md` beside this file |
@@ -39,16 +39,16 @@
    of card `NFLLSITESCHEDULE` if that is merged, and above the archive if not.
 3. **Schedule page only:** Apple's `apple-itunes-app` meta line with the app's Apple number, in
    the page's head (a slot or a prop of `src/layouts/Base.astro`). No other page gets it.
-4. **Words (PROPOSED 2026-12-24):** heading "Get the NF LAX app"; sentence "The game schedule on
-   your phone, free, with no sign-in needed."; link labels "App Store" and "Google Play". Each is
-   listed as PROPOSED in the pull request's description. Nothing is published until the league
-   president has approved them.
+4. **Words (APPROVED 2026-12-24, the league president's answer Q224 App D: "Claude uses them as
+   written (Recommended)"):** heading "Get the NF LAX app"; sentence "The game schedule on your
+   phone, free, with no sign-in needed."; link labels "App Store" and "Google Play". Used word
+   for word; any other word is new and goes to the president first.
 
 ## Scope — may touch
 
 `src/pages/index.astro`, `src/pages/schedule.astro`, `src/layouts/Base.astro` (the head slot or
 prop only), one new component, `src/data/seasons/spring-2027-team-registration.ts` (the two
-constants and the four PROPOSED lines).
+constants and the four approved lines).
 
 ## Scope — must not touch
 

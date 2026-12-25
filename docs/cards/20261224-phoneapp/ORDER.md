@@ -15,7 +15,7 @@ small league of less than 10 clubs that have been together for many years withou
 
 | # | Card | For | What it does | Waits on |
 |---|---|---|---|---|
-| 1 | [`NFLLSITEGETAPP`](01-NFLLSITEGETAPP.md) | families, before 2027-03-06 | The home page and the Schedule page lead to the league's app in both stores; Safari's own app bar on the Schedule page | the app live in both stores (the orchestrator checks and gives the two addresses); the league president's approval of four PROPOSED lines; not open with `NFLLSITESCHEDULE` |
+| 1 | [`NFLLSITEGETAPP`](01-NFLLSITEGETAPP.md) | families, before 2027-03-06 | The home page and the Schedule page lead to the league's app in both stores; Safari's own app bar on the Schedule page | the app live in both stores (the orchestrator checks and gives the two addresses); its four lines are approved (Q224 App D, 2026-12-24); not open with `NFLLSITESCHEDULE` |
 
 ## Rules for every card
 
@@ -38,5 +38,5 @@ small league of less than 10 clubs that have been together for many years withou
 
 ## Questions for the president
 
-None before the card starts. Its four PROPOSED lines are shown to him before the site is
-published.
+None. Its four lines were approved as written on 2026-12-24 (Q224 App D: "Claude uses them as
+written (Recommended)").
