@@ -1,0 +1,6 @@
+# Every UNMERGED card of this repository and what it waits on (2026-12-24, main at 5eb6eee).
+# Format: set: card id | for | state | waits on
+dec24: NFLLSITESCHEDULE | schedule due 2027-02-26 | ready | to publish: the schedule address answering (nfyll/platform hand step L1) and the league president's word (a merge publishes to production)
+#
+# From nfyll/platform docs/cards/20261215/06-NFLLSITEPAGES.md (written for this repository): task 1, the privacy page, is DONE here
+#   (pull requests 38 and 39: /privacy, /terms, footer links). Task 2, the schedule link, is this folder's NFLLSITESCHEDULE.
