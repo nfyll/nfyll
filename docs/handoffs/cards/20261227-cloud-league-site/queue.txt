@@ -1,0 +1,8 @@
+# Cards that can start now (2026-12-27, main at 56ea738; open pull requests read: 41 to 51, 53, 54).
+# One card per line: path from docs/handoffs/cards/, then card id. No two lines change the same file. Rules: ORDER.md.
+# NFLLSITEPOINTERS and NFLLSITEPRIVACYDATE may be built now and are published only once their PROPOSED words are approved.
+20261227-cloud-league-site/07-NFLLSITETESTS.md NFLLSITETESTS
+20261227-cloud-league-site/05-NFLLSITEPOINTERS.md NFLLSITEPOINTERS
+20261227-cloud-league-site/09-NFLLSITEPRIVACYDATE.md NFLLSITEPRIVACYDATE
+20261227-cloud-league-site/14-NFLLSITEARCHIVETIMES.md NFLLSITEARCHIVETIMES
+20261227-cloud-league-site/18-NFLLSITEFOOTERLOGO.md NFLLSITEFOOTERLOGO

@@ -1,0 +1,24 @@
+# Every card of this set and what it waits on (2026-12-27, main at 56ea738).
+# Format: set: card id | for | state | waits on
+# Every merge publishes to production, so every card is merged only on the league president's word.
+cloudsite: NFLLSITEHOMECLOSED | Families and club leaders from 2027-02-18 | waiting | NFLLSITEOPENNOTICE; pull requests 49, 50; words
+cloudsite: NFLLSITEHOMESEASON | Every family on game days | waiting | NFLLSITEHOMECLOSED; NFLLSITESCHEDULE; words
+cloudsite: NFLLSITELOCALFONTS | Families on a poor signal | waiting | pull requests 45, 48, 50, 51
+cloudsite: NFLLSITEJUMPBAR | Families looking for one Saturday | waiting | pull requests 49, 50, 51
+cloudsite: NFLLSITEPOINTERS | Parents and club leaders | can start | words (publishing only)
+cloudsite: NFLLSITELOCKEDBUILD | Everyone; builders | waiting | NFLLSITEPREVIEWDOCS
+cloudsite: NFLLSITETESTS | Families; the league's charity standing | can start | nothing
+cloudsite: NFLLSITEFACTSTEST | Families and clubs planning | waiting | NFLLSITETESTS
+cloudsite: NFLLSITEPRIVACYDATE | Families giving a cell number; the carrier | can start | the date line (publishing only)
+cloudsite: NFLLSITESKIPLINK | Keyboard and screen-reader users | waiting | pull requests 45, 48, 50, 51; words
+cloudsite: NFLLSITENAVCURRENT | Keyboard and screen-reader users | waiting | NFLLSITESKIPLINK; words
+cloudsite: NFLLSITEDIVTABLE | Parents using a screen reader | waiting | pull requests 48, 50
+cloudsite: NFLLSITEHEADINGS | Screen-reader users | waiting | pull requests 48 to 51; NFLLSITEJUMPBAR, NFLLSITEPOINTERS, NFLLSITEDIVTABLE not open
+cloudsite: NFLLSITEARCHIVETIMES | Readers of last season's times | can start | nothing
+cloudsite: NFLLSITECLUBFILTER | Families looking for their club | waiting | NFLLSITEJUMPBAR; words
+cloudsite: NFLLSITESCORES | Players | waiting | NFLLSITEARCHIVETIMES not open (same script)
+cloudsite: NFLLSITENAMES | Volunteers | waiting | pull requests 47, 48, 50
+cloudsite: NFLLSITEFOOTERLOGO | Families on phone data | can start | nothing
+cloudsite: NFLLSITEDESCRIPTIONS | Families searching or sharing | waiting | pull requests 48 to 51; words
+cloudsite: NFLLSITECLUBCARDS | Screen-reader users | waiting | pull request 50; words
+cloudsite: NFLLSITETERMSMAIL | People who want help with texts | waiting | pull request 46
