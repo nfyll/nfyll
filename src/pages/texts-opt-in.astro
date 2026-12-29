@@ -1,0 +1,70 @@
+---
+/**
+ * The public images page of the league's texting opt-in screens (owner-approved Q698, Q716).
+ * Every visible word is the owner's: the title, each screen's own heading, and the link text.
+ * The screenshots were taken on league staging with a fictitious 555 number. Not in the menu.
+ */
+import Base from '../layouts/Base.astro';
+import signInCodeBefore from '../assets/texts-opt-in/1-sign-in-with-a-code-by-text-before.png';
+import signInCodeAfter from '../assets/texts-opt-in/2-sign-in-with-a-code-by-text-after.png';
+import signInByTextBefore from '../assets/texts-opt-in/3-sign-in-by-text-before.png';
+import signInByTextAfter from '../assets/texts-opt-in/4-sign-in-by-text-after.png';
+import alertsBefore from '../assets/texts-opt-in/5-text-alerts-on-game-days-before.png';
+import alertsAfter from '../assets/texts-opt-in/6-text-alerts-on-game-days-after.png';
+import joinBefore from '../assets/texts-opt-in/7-make-a-league-app-account-before.png';
+import joinAfter from '../assets/texts-opt-in/8-make-a-league-app-account-after.png';
+
+const title = 'How people sign up for league texts';
+
+const screens = [
+  { heading: 'Sign in with a code by text', images: [signInCodeBefore, signInCodeAfter] },
+  { heading: 'Sign in by text', images: [signInByTextBefore, signInByTextAfter] },
+  { heading: 'Text alerts on game days', images: [alertsBefore, alertsAfter] },
+  { heading: 'Make a league app account', images: [joinBefore, joinAfter] },
+];
+---
+<Base title={title} description={title} active="/texts-opt-in">
+  <section class="page-hero">
+    <div class="container">
+      <h1>{title}</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <article class="opt-in">
+      {screens.map((s) => (
+        <section>
+          <h2>{s.heading}</h2>
+          <div class="shots">
+            {s.images.map((img) => (
+              <img src={img.src} width={img.width / 2} height={img.height / 2} alt={s.heading} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="texts-link"><a href="https://register.northfloridalacrosse.com/#/texts">Get league texts</a></p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .page-hero {
+    background: var(--sky-wash);
+    border-bottom: 1px solid var(--hairline);
+    padding: 2.5rem 0 2rem;
+  }
+  .page-hero h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 0.4rem 0 0.75rem; }
+
+  .opt-in { margin: 2rem 0 3rem; }
+  .opt-in h2 { margin: 2rem 0 0.75rem; color: var(--deep-river); }
+  .shots { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+  .shots img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .texts-link { margin: 2.5rem 0 0; font-size: 1.05rem; font-weight: 600; }
+</style>
