@@ -258,7 +258,7 @@ export const PROPOSED_OTHER_PAGES = {
   // division, grade and format in them is read from DIVISIONS. APPROVED.newDivisionNote sits
   // under the "New for Spring 2027" heading at normal size.
   homeOffersHeading: 'What We Offer in Spring 2027',
-  homeOffersLede: 'Every division below is open for team registration.',
+  homeOffersLede: 'Every division below is available during team registration.',
   offersStandardHeading: 'Standard Divisions',
   offersStandardText: 'Offered every spring.',
   offersNewHeading: 'New for Spring 2027',
