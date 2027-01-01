@@ -32,8 +32,8 @@ export const REGISTRATION_APP_URL = 'https://register.northfloridalacrosse.com/'
 /* ------------------------------------------------------------------ */
 
 export const TEAM_REGISTRATION_DATES = {
-  registrationOpens: '2027-01-04', // Monday
-  registrationCloses: '2027-02-17', // Wednesday
+  registrationOpens: '2027-02-06', // Saturday
+  registrationCloses: '2027-02-20', // Saturday
   newDivisionsConfirmedBy: '2027-02-20', // Saturday, two weeks before the first game
   practicesWeekOf: '2027-02-22', // the suggested practice start (clubs set their own schedules)
   scheduleOutBy: '2027-02-26', // Friday
