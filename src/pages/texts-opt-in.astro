@@ -3,11 +3,13 @@
  * The public page of the league's texting opt-in screens (owner-approved Q698, Q716; Q787).
  * Each section shows the screen, then the consent step written out as plain text: the screen's optional line
  * (where it has one), its consent box next to an unticked, disabled checkbox, the rates line, and Terms and Privacy.
- * Every sentence below is copied byte for byte from nfyll/platform, at the file and line named beside it; the only
- * other words are the label "The box reads:" and the first picture's alt text (Q787, shown to the owner first).
+ * Every sentence below is copied byte for byte from nfyll/platform, at the file and line named beside it, or is an
+ * owner-approved page line: the label "The box reads:" and the first picture's alt text (Q801), and the optional lines
+ * under "Sign in by text" and "Text alerts on game days" (Q794).
  * The sentences are set as HTML as written (no markup in them), so the raw page carries the exact bytes, apostrophes
  * included, for a reader without scripts or a browser.
- * The "Get league texts" picture is the live production form, taken at desktop width with nothing typed.
+ * The "Get league texts" picture is the live production form (no kinds-of-notice boxes since the Q791/Q792 change),
+ * taken signed out at desktop width with nothing typed and every box unticked.
  * The other screenshots were taken on league staging with a fictitious 555 number. Not in the menu.
  */
 import Base from '../layouts/Base.astro';
@@ -30,9 +32,9 @@ const screens = [
   {
     id: 'get-league-texts',
     heading: 'Get league texts', // apps/app/src/copy.ts:1291 (TEXTS.TITLE)
-    images: [{ img: textsForm, alt: 'The "Get league texts" form, with nothing filled in and its consent box unticked. The box reads: "I agree that the North Florida Lacrosse League may text me the notices I chose for the teams I picked."' }],
+    images: [{ img: textsForm, alt: 'The "Get league texts" form, with nothing filled in and its consent box unticked. The box reads: "I agree that the North Florida Lacrosse League may text me notices for the teams I picked."' }], // alt text APPROVED Q801
     optional: "League texts are optional. You don't need them to register a team, play or see the schedule.", // apps/app/src/copy.ts:1307 (TEXTS.OPTIONAL, Q769)
-    box: 'I agree that the North Florida Lacrosse League may text me the notices I chose for the teams I picked.', // packages/db/src/texts-wording.ts:22
+    box: 'I agree that the North Florida Lacrosse League may text me notices for the teams I picked.', // packages/db/src/texts-wording.ts:27 (TEXTS_CONSENT_BOX, Q795)
   },
   {
     id: 'sign-in-with-a-code-by-text',
@@ -45,12 +47,14 @@ const screens = [
     id: 'sign-in-by-text',
     heading: 'Sign in by text',
     images: [signInByTextBefore, signInByTextAfter].map((img) => ({ img, alt: 'Sign in by text' })),
+    optional: 'Sign-in codes by text are optional. You can sign in with e-mail instead.', // APPROVED Q794 for this section (same words as phone-texts-wording.ts:32)
     box: SIGN_IN_BOX,
   },
   {
     id: 'text-alerts-on-game-days',
     heading: 'Text alerts on game days',
     images: [alertsBefore, alertsAfter].map((img) => ({ img, alt: 'Text alerts on game days' })),
+    optional: 'Text alerts are optional and are not a condition of working for the league or using the league app.', // APPROVED Q794
     box: "I agree that the North Florida Lacrosse League may text trainer alerts and help requests to my own cell phone number at any hour for the league's game days. Reply STOP to stop.", // packages/db/src/phone-texts-wording.ts:49 (Q680)
   },
 ];
@@ -74,7 +78,7 @@ const screens = [
           </div>
           <div class="consent-step">
             {s.optional && <p set:html={s.optional} />}
-            <p class="box-label">The box reads:</p>
+            <p class="box-label">The box reads:</p>{/* APPROVED Q801 */}
             <div class="box">
               <input type="checkbox" id={`${s.id}-box`} disabled />
               <label for={`${s.id}-box`} set:html={s.box} />
