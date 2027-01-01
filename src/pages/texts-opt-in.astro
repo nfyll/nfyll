@@ -1,10 +1,19 @@
 ---
 /**
- * The public images page of the league's texting opt-in screens (owner-approved Q698, Q716).
- * Every visible word is the owner's: the title, each screen's own heading, and the link text.
- * The screenshots were taken on league staging with a fictitious 555 number. Not in the menu.
+ * The public page of the league's texting opt-in screens (owner-approved Q698, Q716; Q787).
+ * Each section shows the screen, then the consent step written out as plain text: the screen's optional line
+ * (where it has one), its consent box next to an unticked, disabled checkbox, the rates line, and Terms and Privacy.
+ * Every sentence below is copied byte for byte from nfyll/platform, at the file and line named beside it, or is an
+ * owner-approved page line: the label "The box reads:" and the first picture's alt text (Q801), and the optional lines
+ * under "Sign in by text" and "Text alerts on game days" (Q794).
+ * The sentences are set as HTML as written (no markup in them), so the raw page carries the exact bytes, apostrophes
+ * included, for a reader without scripts or a browser.
+ * The "Get league texts" picture is the live production form (no kinds-of-notice boxes since the Q791/Q792 change),
+ * taken signed out at desktop width with nothing typed and every box unticked.
+ * The other screenshots were taken on league staging with a fictitious 555 number. Not in the menu.
  */
 import Base from '../layouts/Base.astro';
+import textsForm from '../assets/texts-opt-in/0-get-league-texts-form.png';
 import signInCodeBefore from '../assets/texts-opt-in/1-sign-in-with-a-code-by-text-before.png';
 import signInCodeAfter from '../assets/texts-opt-in/2-sign-in-with-a-code-by-text-after.png';
 import signInByTextBefore from '../assets/texts-opt-in/3-sign-in-by-text-before.png';
@@ -14,10 +23,40 @@ import alertsAfter from '../assets/texts-opt-in/6-text-alerts-on-game-days-after
 
 const title = 'How people sign up for league texts';
 
+/** packages/db/src/phone-texts-wording.ts:23 and packages/db/src/texts-wording.ts:33 (the same characters). */
+const RATES_LINE = 'Message frequency varies. Message and data rates may apply. Reply STOP to stop, HELP for help.';
+/** packages/db/src/phone-texts-wording.ts:35 (SIGN_IN_TEXT.CONSENT, Q692); line 69 (SIGN_IN_BY_TEXT.CONSENT, Q709). */
+const SIGN_IN_BOX = 'I agree that the North Florida Lacrosse League may text a sign-in code to my own cell phone number so I can sign in to the league app.';
+
 const screens = [
-  { heading: 'Sign in with a code by text', images: [signInCodeBefore, signInCodeAfter] },
-  { heading: 'Sign in by text', images: [signInByTextBefore, signInByTextAfter] },
-  { heading: 'Text alerts on game days', images: [alertsBefore, alertsAfter] },
+  {
+    id: 'get-league-texts',
+    heading: 'Get league texts', // apps/app/src/copy.ts:1291 (TEXTS.TITLE)
+    images: [{ img: textsForm, alt: 'The "Get league texts" form, with nothing filled in and its consent box unticked. The box reads: "I agree that the North Florida Lacrosse League may text me notices for the teams I picked."' }], // alt text APPROVED Q801
+    optional: "League texts are optional. You don't need them to register a team, play or see the schedule.", // apps/app/src/copy.ts:1307 (TEXTS.OPTIONAL, Q769)
+    box: 'I agree that the North Florida Lacrosse League may text me notices for the teams I picked.', // packages/db/src/texts-wording.ts:27 (TEXTS_CONSENT_BOX, Q795)
+  },
+  {
+    id: 'sign-in-with-a-code-by-text',
+    heading: 'Sign in with a code by text',
+    images: [signInCodeBefore, signInCodeAfter].map((img) => ({ img, alt: 'Sign in with a code by text' })),
+    optional: 'Sign-in codes by text are optional. You can sign in with e-mail instead.', // packages/db/src/phone-texts-wording.ts:32 (Q774)
+    box: SIGN_IN_BOX,
+  },
+  {
+    id: 'sign-in-by-text',
+    heading: 'Sign in by text',
+    images: [signInByTextBefore, signInByTextAfter].map((img) => ({ img, alt: 'Sign in by text' })),
+    optional: 'Sign-in codes by text are optional. You can sign in with e-mail instead.', // APPROVED Q794 for this section (same words as phone-texts-wording.ts:32)
+    box: SIGN_IN_BOX,
+  },
+  {
+    id: 'text-alerts-on-game-days',
+    heading: 'Text alerts on game days',
+    images: [alertsBefore, alertsAfter].map((img) => ({ img, alt: 'Text alerts on game days' })),
+    optional: 'Text alerts are optional and are not a condition of working for the league or using the league app.', // APPROVED Q794
+    box: "I agree that the North Florida Lacrosse League may text trainer alerts and help requests to my own cell phone number at any hour for the league's game days. Reply STOP to stop.", // packages/db/src/phone-texts-wording.ts:49 (Q680)
+  },
 ];
 ---
 <Base title={title} description={title} active="/texts-opt-in">
@@ -33,9 +72,19 @@ const screens = [
         <section>
           <h2>{s.heading}</h2>
           <div class="shots">
-            {s.images.map((img) => (
-              <img src={img.src} width={img.width / 2} height={img.height / 2} alt={s.heading} loading="lazy" decoding="async" />
+            {s.images.map(({ img, alt }) => (
+              <img src={img.src} width={img.width / 2} height={img.height / 2} alt={alt} loading="lazy" decoding="async" />
             ))}
+          </div>
+          <div class="consent-step">
+            {s.optional && <p set:html={s.optional} />}
+            <p class="box-label">The box reads:</p>{/* APPROVED Q801 */}
+            <div class="box">
+              <input type="checkbox" id={`${s.id}-box`} disabled />
+              <label for={`${s.id}-box`} set:html={s.box} />
+            </div>
+            <p class="rates">{RATES_LINE}</p>
+            <p class="legal"><a href="/terms">Terms</a> <a href="/privacy">Privacy</a></p>
           </div>
         </section>
       ))}
@@ -63,5 +112,29 @@ const screens = [
     border-radius: 12px;
     background: #fff;
   }
+  .consent-step {
+    max-width: 44rem;
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .consent-step p { margin: 0 0 0.75rem; }
+  .consent-step .box-label { margin-bottom: 0.4rem; font-weight: 600; }
+  .consent-step .box { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0 0 0.75rem; }
+  /* A real, disabled, unticked checkbox, drawn with a plain dark border so it reads as an empty box. */
+  .consent-step .box input {
+    appearance: none;
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0.2rem 0 0;
+    border: 2px solid #4a5563;
+    border-radius: 3px;
+    background: #fff;
+  }
+  .consent-step .box label { font-weight: 600; }
+  .consent-step .legal { margin: 0; display: flex; gap: 1rem; }
   .texts-link { margin: 2.5rem 0 0; font-size: 1.05rem; font-weight: 600; }
 </style>
