@@ -162,12 +162,16 @@ export const APPROVED = {
    * The two division tiers: headings and the line under each. Approved by the owner 2027-01-01
    * (Q843). Shown in the divisions sections of
    * /team-registration-2027 (with fees) and /spring-2027 (without them).
+   * The Competitive line approved by the owner 2027-01-02 (Q870): it adds "TRAVEL TEAMS WELCOME.",
+   * in capitals in the text itself, shown in bold (competitiveTextBold) wherever the line is shown.
    */
   recreationalHeading: 'Recreational',
   recreationalText: 'Balanced teams, as the league plays today. Scores and standings are not published.',
   competitiveHeading: 'Competitive',
   competitiveText:
-    'For teams of A-level competitive players, not balanced teams. The score is kept, the league tracks standings, and the season ends in a championship on May 8. Each Competitive division is new and needs at least 4 teams.',
+    'For teams of A-level competitive players, not balanced teams. TRAVEL TEAMS WELCOME. The score is kept, the league tracks standings, and the season ends in a championship on May 8. Each Competitive division is new and needs at least 4 teams.',
+  /** The part of competitiveText shown in bold (Q870). */
+  competitiveTextBold: 'TRAVEL TEAMS WELCOME.',
 } as const;
 
 /* ------------------------------------------------------------------ */

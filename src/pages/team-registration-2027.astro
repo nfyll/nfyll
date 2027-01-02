@@ -16,6 +16,7 @@ import {
   TEAM_FIELDS,
   TEAM_REGISTRATION_DATES as D,
 } from '../data/seasons/spring-2027-team-registration';
+import BoldPhrase from '../components/BoldPhrase.astro';
 
 const monthOf = (iso: string) => formatSeasonDate(iso, { month: 'short' });
 const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
@@ -100,7 +101,7 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
       <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={true} />
       <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={true} showNote={true} />
       <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
-      <p class="tier-text">{APPROVED.competitiveText}</p>
+      <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
       <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={true} />
     </section>
 
