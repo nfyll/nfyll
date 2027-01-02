@@ -1,72 +1,72 @@
-# nfyll.org website
+# North Florida Lacrosse League — public website
 
-Astro static site for **North Florida Youth Lacrosse League** (NFYLL).
+The league's public site, **https://northfloridalacrosse.com**. The old name `nfyll.org`
+(and `www.nfyll.org`) forwards to it.
 
-Mirrors the FILC `apps/marketing/` stack (Astro 6, static output) for consistency
-with the rest of the FI-LAX toolchain Dave maintains. Deploys to **Azure Static
-Web Apps Free tier** under the NFYLL nonprofit Azure tenant.
+An [Astro](https://astro.build) static site: plain pages, no server code. It holds no form,
+sets no cookie and asks for no account.
 
-## What's here
+## Pages (`src/pages/`)
 
-```
-src/
-  layouts/Base.astro         — shared header/footer + brand CSS vars
-  pages/                     — Astro file-based routes
-    index.astro              — home
-    about.astro              — board, mission, contact links
-    clubs.astro              — member-club grid (Amelia Island, Creeks, FILC, Jax Lax, Ponte Vedra)
-    schedule.astro           — season-aware: live schedule in-season, "next season opens" off-season
-    standings.astro          — same season-aware shape as /schedule
-    sponsors.astro           — placeholder for sponsor logos
-    contact.astro            — board@nfyll.org + form
-    404.astro
-  components/
-    ClubGrid.astro           — renders the member-club cards
-    ScheduleCard.astro       — single-game card (used by schedule + index)
-  lib/
-    leagueops.ts             — typed client for Sean's LeagueOps REST API; STUB pending @nfyll/leagueops-types
-  assets/brand/
-    nfyll-logo.jpg           — main NFYLL mark
-    clubs/                   — member-club logos (provenance: SE CDN via Wayback snapshot 2023-11-28; see git history)
-public/
-  logo.png                   — favicon + OG image (currently the same NFYLL logo; swap with a 512×512 square version when one exists)
-```
+| Address | File | What it is |
+|---|---|---|
+| `/` | `index.astro` | Home |
+| `/about` | `about.astro` | How the league works; the board; how to reach the league |
+| `/clubs` | `clubs.astro` | The member Clubs |
+| `/schedule` | `schedule.astro` | Games: the Spring 2026 archive until this season's schedule is published |
+| `/spring-2027` | `spring-2027.astro` | The Spring 2027 season: dates and divisions |
+| `/team-registration-2027` | `team-registration-2027.astro` | How a Club registers its teams for Spring 2027 |
+| `/sponsors` | `sponsors.astro` | Sponsoring the league |
+| `/contact` | `contact.astro` | The league's e-mail address (a mail link; no form) |
+| `/privacy` | `privacy.astro` | Privacy policy |
+| `/terms` | `terms.astro` | Terms of service, including the texting terms |
+| (any wrong address) | `404.astro` | Page not found |
 
-## Brand colors
+Shared header, footer and styles: `src/layouts/Base.astro`. Components: `src/components/`.
 
-Placeholder palette in `src/layouts/Base.astro` under `:root`. Set to neutral
-slate + emerald until Dave/Sean confirm NFYLL's actual brand colors. Search for
-`--brand-` to find the swap points.
+## Where the league's working systems are
 
-## LeagueOps integration
+The league's own registration platform (repository `nfyll/platform`) is the system of record.
+This site only links to it:
 
-`src/lib/leagueops.ts` is a typed stub that mirrors the contract proposed in
-[`docs/leagueops-api-contract.md`](docs/leagueops-api-contract.md). Once Sean
-publishes `@nfyll/leagueops-types`, replace the inline types with
-`import type { Season, Game, StandingRow } from '@nfyll/leagueops-types'`
-and point the fetch base URL at the live LeagueOps host.
+- **Team registration, rosters and payment:** https://register.northfloridalacrosse.com/
+  (Club leaders sign in there). The address is one constant, `REGISTRATION_APP_URL`, in
+  `src/data/seasons/spring-2027-team-registration.ts`.
+- **The game schedule and the "Get league texts" sign-up** are pages of that same site, open
+  to anyone with no sign-in.
 
-The pages render off `getSeasons()` returning `[]` until then — that's the
-**off-season default**, so the site degrades to "next season info coming soon"
-which is the correct UX 7 months a year.
+The Spring 2027 season's facts (dates, divisions, fees) are kept in `src/data/seasons/`, copied
+from the platform's own records.
 
-## Local dev
+## The Spring 2026 archive
+
+The Schedule page shows last season from a bundled archive in
+`src/data/leagueops/spring-2026/`, read by `src/lib/leagueops.ts`. Nothing is fetched from
+anywhere when the site is built or viewed. `docs/leagueops-api-contract.md` records an earlier
+design for a live connection; it is superseded by the league's own platform.
+
+## Build and check
 
 ```
 pnpm install
-pnpm dev
+pnpm dev         # local preview
+pnpm build       # builds dist/
+pnpm typecheck   # astro check
 ```
 
-## Deploy
+## Publishing
 
-GitHub Actions → Azure Static Web Apps (Free tier). Workflow comes from the
-`fi-lax/filc/.github/workflows/deploy-marketing.yml` pattern adapted for
-this repo. SWA resource: `swa-nfyll-prod` in `rg-nfyll-prod` (NFYLL tenant).
+`.github/workflows/deploy.yml` builds the site and uploads it to Azure Static Web Apps.
 
-## What this is NOT
+- **A merge to `main` publishes the site to production.** Merges happen only on the league
+  president's word.
+- A pull request gets its own preview address (the workflow posts it on the pull request);
+  closing the pull request removes the preview.
 
-- Not the system of record for the league — that's LeagueOps (Sean's tool).
-- Not a member portal — no auth, no registration flow lives here. If those
-  land later, they live in LeagueOps with deep-links from here.
-- Not a CMS — content updates ship as PRs. If the board ever needs
-  self-service editing, bolt on Decap CMS later.
+The host itself is described in the league's infrastructure repository (`nfyll/infra`).
+
+## Who does what
+
+Changes arrive as pull requests. New words a visitor reads are proposed to the league president
+and published only once approved. Names of children, parents, coaches or any person do not go
+in this repository: it is public.
