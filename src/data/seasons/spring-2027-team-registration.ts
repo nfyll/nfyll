@@ -323,8 +323,6 @@ export const PROPOSED_OTHER_PAGES = {
 export const TEAM_FIELDS: readonly string[] = [
   'Team name',
   'Division',
-  'Head coach name, e-mail and cell',
-  'Assistant coaches (optional)',
   'Expected number of players',
   'Any game days the team cannot play',
 ];
