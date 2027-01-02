@@ -96,13 +96,13 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
     <section id="divisions" class="divisions">
       <h2>{P.divisionsHeading}</h2>
       <p class="lede">{P.divisionsLede}</p>
+      <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
+      <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
+      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={true} />
       <h3 id="divisions-recreational" class="tier-heading">{APPROVED.recreationalHeading}</h3>
       <p class="tier-text">{APPROVED.recreationalText}</p>
       <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={true} />
       <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={true} showNote={true} />
-      <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
-      <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
-      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={true} />
     </section>
 
     <section class="rules">
