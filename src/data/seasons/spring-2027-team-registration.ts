@@ -157,7 +157,7 @@ export const APPROVED = {
     'Before the game schedule is released, a team that withdraws gets back everything it paid. After the schedule is released, the refund may be reduced. The league sets the amount: for example, when a game cannot be rescheduled, its referees must still be paid.',
   /**
    * The two division tiers: headings and the line under each. Approved by the owner 2027-01-01
-   * (Q843, "Dave approves as proposed"). Shown in the divisions sections of
+   * (Q843). Shown in the divisions sections of
    * /team-registration-2027 (with fees) and /spring-2027 (without them).
    */
   recreationalHeading: 'Recreational',
@@ -207,7 +207,7 @@ export const PROPOSED = {
   dateNewDivisions: 'The league confirms new divisions',
   datePractices: 'Suggested practice start',
   datePracticesMeta: long(D.practicesWeekOf),
-  // The two rows below are APPROVED by the owner 2027-01-01 (Q842, "Dave approves both rows"):
+  // The two rows below are APPROVED by the owner 2027-01-01 (Q842):
   // "Team rosters due" / "By Friday, February 26" and "Game schedule out" / "By Sunday, February 28".
   dateRosters: 'Team rosters due',
   dateRostersMeta: `By ${long(D.rostersDueBy)}`,
