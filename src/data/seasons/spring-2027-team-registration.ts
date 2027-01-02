@@ -77,14 +77,14 @@ export type CompetitiveDivision = Omit<Division, 'standard'>;
  * formats, then Girls). Platform rules set `boys` / `girls` / `coed` is shown as Boys / Girls / Co-ed.
  *
  * Since 2027-01-01 (owner, Q843) Boys 8U 7v7 is no longer in this list: it is offered only as a
- * Competitive division (COMPETITIVE_DIVISIONS). The other fifteen rows, their fees and their
- * standard/new split are unchanged.
+ * Competitive division (COMPETITIVE_DIVISIONS). Since 2027-01-02 (owner, Q855 and Q857) Boys 8U
+ * Sixes is no longer offered at all. The other fourteen rows, their fees and their standard/new
+ * split are unchanged.
  */
 export const DIVISIONS: readonly Division[] = [
   { ageGroup: '6U', grades: 'Pre-K & K', players: 'Co-ed', format: '4v4', feeDollars: 995, standard: false },
 
   { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '4v4', feeDollars: 995, standard: true },
-  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: 'Sixes', feeDollars: 1150, standard: false },
   { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '4v4', feeDollars: 995, standard: false },
 
   { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '7v7', feeDollars: 1150, standard: true },
@@ -103,16 +103,19 @@ export const DIVISIONS: readonly Division[] = [
 ];
 
 /**
- * The Competitive divisions, in the order the owner approved them (Q843, 2027-01-01). Fee = the
- * Recreational price of the same format + $50 a game for 9 games (Q824, Q829, Q831): $1,150 + $450
- * and $1,450 + $450. Grades are those of the Recreational rows of the same age group.
+ * The Competitive divisions, in the order the owner approved them (Q843, 2027-01-01): Boys rows
+ * 8U, 10U, 12U, 14U, then Girls rows 8U, 10U, 12U, 14U. Fee = the Recreational price of the same
+ * format + $50 a game for 9 games (Q824, Q829, Q831): $1,150 + $450 and $1,450 + $450. Changed
+ * 2027-01-02 by the owner: 8U Girls 8v8 $1,600 added (Q857), and 10U Girls is 12v12 $1,900, no
+ * longer 8v8 $1,600 (Q858, Q861). Grades are those of the Recreational rows of the same age group.
  */
 export const COMPETITIVE_DIVISIONS: readonly CompetitiveDivision[] = [
   { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '7v7', feeDollars: 1600 },
   { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '10v10', feeDollars: 1900 },
   { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '10v10', feeDollars: 1900 },
   { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '10v10', feeDollars: 1900 },
-  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '8v8', feeDollars: 1600 },
+  { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '8v8', feeDollars: 1600 },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '12v12', feeDollars: 1900 },
   { ageGroup: '12U', grades: '5th & 6th', players: 'Girls', format: '12v12', feeDollars: 1900 },
   { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 1900 },
 ];
