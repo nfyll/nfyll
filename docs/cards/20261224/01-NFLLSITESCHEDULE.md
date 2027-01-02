@@ -4,11 +4,11 @@
 |---|---|
 | Order | 1 of 1 |
 | Repository | `nfyll/nfyll` (this one), the league's public site |
-| For | **The schedule, due Fri 2027-02-26, and the first games, Sat 2027-03-06.** Families who open the site's Schedule page must reach this season's games |
+| For | **The schedule, due Sun 2027-02-28, and the first games, Sat 2027-03-06.** Families who open the site's Schedule page must reach this season's games |
 | From | nfyll/nfyll#1 (season-aware schedule pages), as it stands now that the league runs its own schedule; nfyll/platform card `NFLLSITEPAGES` (`docs/cards/20261215/06-NFLLSITEPAGES.md` there), task 2, "a link to the game schedule" |
 | Builder | Opus 5.5 · high |
 | Waits on | the league's schedule address answering (nfyll/platform `docs/cards/20261213-domain/HAND-STEPS.md`, step **L1**, `schedule.northfloridalacrosse.com`), checked by the orchestrator. The builder may build before that; the pull request says the address is not yet checked |
-| Dated need | merged and published by Fri 2027-02-26 |
+| Dated need | merged and published by Sun 2027-02-28 |
 | Pull request body, first line | `Refs nfyll/nfyll#1 — NFLLSITESCHEDULE` |
 | Rules | `ORDER.md` beside this file |
 

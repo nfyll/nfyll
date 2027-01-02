@@ -1,8 +1,10 @@
 ---
 /*
- * One Spring 2027 divisions table, rendered from DIVISIONS in
- * src/data/seasons/spring-2027-team-registration.ts: either the standard divisions or the new
- * divisions (`rows`). Each page shows the two tables one after the other.
+ * One Spring 2027 divisions table, rendered from src/data/seasons/spring-2027-team-registration.ts:
+ * the Recreational standard divisions or the Recreational new divisions (DIVISIONS), or the
+ * Competitive divisions (COMPETITIVE_DIVISIONS) (`rows`). Each page shows the Recreational tables
+ * one after the other, then the Competitive table under its own heading. The Competitive table has
+ * no caption: the page passes `labelledBy`, the id of its "Competitive" heading.
  *
  * Used on /team-registration-2027 (with the Team Fee column) and on /spring-2027 (without it).
  * Every word comes from the data file: the page passes the caption; the column labels are the
@@ -12,28 +14,38 @@
  */
 import {
   APPROVED,
+  COMPETITIVE_DIVISIONS,
   DIVISIONS,
   PROPOSED as P,
   formatFee,
 } from '../data/seasons/spring-2027-team-registration';
 
 interface Props {
-  caption: string;
-  /** 'standard': the standard divisions; 'new': every other division. */
-  rows: 'standard' | 'new';
+  /** The table's caption. Leave it out and pass `labelledBy` when a heading already names the table. */
+  caption?: string;
+  /** The id of the heading that names the table, when there is no caption. */
+  labelledBy?: string;
+  /**
+   * 'standard': the Recreational standard divisions; 'new': every other Recreational division;
+   * 'competitive': the Competitive divisions.
+   */
+  rows: 'standard' | 'new' | 'competitive';
   /** true shows the Team Fee column (team-registration page); false leaves fees out. */
   showFees: boolean;
   /** true shows APPROVED.newDivisionNote above the table, at normal body size. */
   showNote?: boolean;
 }
 
-const { caption, rows, showFees, showNote = false } = Astro.props;
-const shown = DIVISIONS.filter((d) => d.standard === (rows === 'standard'));
+const { caption, labelledBy, rows, showFees, showNote = false } = Astro.props;
+const shown =
+  rows === 'competitive'
+    ? COMPETITIVE_DIVISIONS
+    : DIVISIONS.filter((d) => d.standard === (rows === 'standard'));
 ---
 {showNote && <p class="new-division-note">{APPROVED.newDivisionNote}</p>}
 <div class="fee-table-wrap">
-  <table class="fee-table">
-    <caption>{caption}</caption>
+  <table class="fee-table" aria-labelledby={caption ? undefined : labelledBy}>
+    {caption && <caption>{caption}</caption>}
     <thead>
       <tr>
         <th scope="col">{P.colAgeGroup}</th>

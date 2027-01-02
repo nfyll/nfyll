@@ -36,7 +36,8 @@ export const TEAM_REGISTRATION_DATES = {
   registrationCloses: '2027-02-20', // Saturday
   newDivisionsConfirmedBy: '2027-02-21', // Sunday, the day after registration closes (owner, Q780, 2027-01-01)
   practicesWeekOf: '2027-02-22', // the suggested practice start (clubs set their own schedules)
-  scheduleOutBy: '2027-02-26', // Friday
+  rostersDueBy: '2027-02-26', // Friday: a team's roster is due to be scheduled (owner, Q819 and Q842, 2027-01-01)
+  scheduleOutBy: '2027-02-28', // Sunday (owner moved it from Friday 2027-02-26, Q818 and Q842, 2027-01-01)
   openingDay: '2027-03-06', // Saturday, the first game
   jamboree: '2027-05-08', // Saturday, the last game day
 } as const;
@@ -67,16 +68,22 @@ export interface Division {
   standard: boolean;
 }
 
+/** A Competitive division: every one is new (Q843), so it has no standard/new split. */
+export type CompetitiveDivision = Omit<Division, 'standard'>;
+
 /**
- * All sixteen Spring 2027 offerings from the platform's `SPRING_2027_OFFERINGS`, listed by
- * age group (standard division first, then the other Boys formats, then Girls).
- * Platform rules set `boys` / `girls` / `coed` is shown as Boys / Girls / Co-ed.
+ * The Recreational divisions: the Spring 2027 offerings from the platform's
+ * `SPRING_2027_OFFERINGS`, listed by age group (standard division first, then the other Boys
+ * formats, then Girls). Platform rules set `boys` / `girls` / `coed` is shown as Boys / Girls / Co-ed.
+ *
+ * Since 2027-01-01 (owner, Q843) Boys 8U 7v7 is no longer in this list: it is offered only as a
+ * Competitive division (COMPETITIVE_DIVISIONS). The other fifteen rows, their fees and their
+ * standard/new split are unchanged.
  */
 export const DIVISIONS: readonly Division[] = [
   { ageGroup: '6U', grades: 'Pre-K & K', players: 'Co-ed', format: '4v4', feeDollars: 995, standard: false },
 
   { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '4v4', feeDollars: 995, standard: true },
-  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '7v7', feeDollars: 1150, standard: false },
   { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: 'Sixes', feeDollars: 1150, standard: false },
   { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '4v4', feeDollars: 995, standard: false },
 
@@ -93,6 +100,21 @@ export const DIVISIONS: readonly Division[] = [
   { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '7v7', feeDollars: 1450, standard: false },
   { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: 'Sixes', feeDollars: 1450, standard: false },
   { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 1450, standard: false },
+];
+
+/**
+ * The Competitive divisions, in the order the owner approved them (Q843, 2027-01-01). Fee = the
+ * Recreational price of the same format + $50 a game for 9 games (Q824, Q829, Q831): $1,150 + $450
+ * and $1,450 + $450. Grades are those of the Recreational rows of the same age group.
+ */
+export const COMPETITIVE_DIVISIONS: readonly CompetitiveDivision[] = [
+  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '7v7', feeDollars: 1600 },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '10v10', feeDollars: 1900 },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '10v10', feeDollars: 1900 },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '10v10', feeDollars: 1900 },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '8v8', feeDollars: 1600 },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Girls', format: '12v12', feeDollars: 1900 },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 1900 },
 ];
 
 /** "$1,150" */
@@ -133,6 +155,16 @@ export const APPROVED = {
    */
   withdrawalRefundNote:
     'Before the game schedule is released, a team that withdraws gets back everything it paid. After the schedule is released, the refund may be reduced. The league sets the amount: for example, when a game cannot be rescheduled, its referees must still be paid.',
+  /**
+   * The two division tiers: headings and the line under each. Approved by the owner 2027-01-01
+   * (Q843, "Dave approves as proposed"). Shown in the divisions sections of
+   * /team-registration-2027 (with fees) and /spring-2027 (without them).
+   */
+  recreationalHeading: 'Recreational',
+  recreationalText: 'Balanced teams, as the league plays today. Scores and standings are not published.',
+  competitiveHeading: 'Competitive',
+  competitiveText:
+    'For teams of A-level competitive players, not balanced teams. The score is kept, the league tracks standings, and the season ends in a championship on May 8. Each Competitive division is new and needs at least 4 teams.',
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -175,6 +207,10 @@ export const PROPOSED = {
   dateNewDivisions: 'The league confirms new divisions',
   datePractices: 'Suggested practice start',
   datePracticesMeta: long(D.practicesWeekOf),
+  // The two rows below are APPROVED by the owner 2027-01-01 (Q842, "Dave approves both rows"):
+  // "Team rosters due" / "By Friday, February 26" and "Game schedule out" / "By Sunday, February 28".
+  dateRosters: 'Team rosters due',
+  dateRostersMeta: `By ${long(D.rostersDueBy)}`,
   dateSchedule: 'Game schedule out',
   dateScheduleMeta: `By ${long(D.scheduleOutBy)}`,
   dateOpeningDay: 'Opening day',

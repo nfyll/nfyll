@@ -9,7 +9,7 @@
 | Builder | one build session · effort high |
 | New words | PROPOSED, listed below |
 | Waits on | `NFLLSITEHOMECLOSED` (card 1: same page, same state piece); `NFLLSITESCHEDULE` merged (`docs/cards/20261224/`: it makes the schedule address's constant); **the league president's approval of the PROPOSED words** before publishing |
-| Dated need | published by Fri 2027-02-26, with the schedule |
+| Dated need | published by Sun 2027-02-28, with the schedule |
 | Pull request body, first line | `Refs nfyll/nfyll#1 — NFLLSITEHOMESEASON` |
 | Rules | `ORDER.md` beside this file |
 

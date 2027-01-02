@@ -21,7 +21,7 @@ Nothing below is published until it is approved. Change any of them freely.
 | 19 `NFLLSITEDESCRIPTIONS` | search results and shared links | seven sentences, listed in the card |
 | 20 `NFLLSITECLUBCARDS` | club cards, screen readers only | "(opens in a new tab)" |
 
-**Most urgent:** card 1, needed by 2027-02-17, and card 2, by 2027-02-26.
+**Most urgent:** card 1, needed by 2027-02-17, and card 2, by 2027-02-28.
 
 ## 2. Should the menu lead to the season and to team registration?
 
