@@ -1,51 +1,51 @@
 ---
 /*
- * One Spring 2027 divisions table, rendered from src/data/seasons/spring-2027-team-registration.ts:
- * the Recreational standard divisions or the Recreational new divisions (DIVISIONS), or the
- * Competitive divisions (COMPETITIVE_DIVISIONS) (`rows`). Each page shows the Recreational tables
- * one after the other, then the Competitive table under its own heading. The Competitive table has
- * no caption: the page passes `labelledBy`, the id of its "Competitive" heading.
+ * One Spring 2027 divisions table, rendered from src/data/seasons/spring-2027-team-registration.ts
+ * (`rows`): all fourteen Recreational divisions (DIVISIONS), or the Boys or the Girls Competitive
+ * divisions (COMPETITIVE_DIVISIONS, picked by `players`). Each page shows, in this order, the
+ * Competitive heading and line, the Boys and the Girls tables, each under its small heading, then
+ * the Recreational heading and line and its one table (owner, Q872, Q876, 2027-01-02). No table has
+ * a caption: the page passes `labelledBy`, the id of the heading that names it. For the Boys and
+ * Girls tables the page also passes `heading`, and this component draws that small heading (an h4,
+ * under the page's h3 "Competitive") with the id `labelledBy`, close above its table.
  *
  * Used on /team-registration-2027 (with the Team Fee column) and on /spring-2027 (without it).
- * Every word comes from the data file: the page passes the caption; the column labels are the
- * PROPOSED labels the team-registration page has always used. `showNote` puts the approved
- * four-team note above the table, at normal body size (the team-registration page uses it for
- * the new divisions; /spring-2027 shows the note once, in OfferingsOverview).
+ * Every word comes from the data file: the column labels are the PROPOSED labels the
+ * team-registration page has always used.
  */
 import {
-  APPROVED,
   COMPETITIVE_DIVISIONS,
   DIVISIONS,
   PROPOSED as P,
   formatFee,
+  type Players,
 } from '../data/seasons/spring-2027-team-registration';
 
 interface Props {
-  /** The table's caption. Leave it out and pass `labelledBy` when a heading already names the table. */
-  caption?: string;
-  /** The id of the heading that names the table, when there is no caption. */
-  labelledBy?: string;
-  /**
-   * 'standard': the Recreational standard divisions; 'new': every other Recreational division;
-   * 'competitive': the Competitive divisions.
-   */
-  rows: 'standard' | 'new' | 'competitive';
+  /** The id of the heading that names the table. */
+  labelledBy: string;
+  /** A small heading (h4) drawn above the table with the id `labelledBy` ("Boys", "Girls"). */
+  heading?: string;
+  /** 'recreational': every Recreational division; 'competitive': the Competitive divisions of `players`. */
+  rows: 'recreational' | 'competitive';
+  /** With rows="competitive": 'Boys' or 'Girls'. */
+  players?: Extract<Players, 'Boys' | 'Girls'>;
   /** true shows the Team Fee column (team-registration page); false leaves fees out. */
   showFees: boolean;
-  /** true shows APPROVED.newDivisionNote above the table, at normal body size. */
-  showNote?: boolean;
 }
 
-const { caption, labelledBy, rows, showFees, showNote = false } = Astro.props;
-const shown =
-  rows === 'competitive'
-    ? COMPETITIVE_DIVISIONS
-    : DIVISIONS.filter((d) => d.standard === (rows === 'standard'));
+const { labelledBy, heading, rows, players, showFees } = Astro.props;
+if (rows === 'competitive' && !players) {
+  throw new Error('DivisionsTable: rows="competitive" needs players="Boys" or players="Girls".');
+}
+const shown = rows === 'competitive' ? COMPETITIVE_DIVISIONS.filter((d) => d.players === players) : DIVISIONS;
+if (shown.length === 0) {
+  throw new Error(`DivisionsTable: no ${rows} ${players ?? ''} divisions to show.`);
+}
 ---
-{showNote && <p class="new-division-note">{APPROVED.newDivisionNote}</p>}
+{heading && <h4 id={labelledBy} class="table-heading">{heading}</h4>}
 <div class="fee-table-wrap">
-  <table class="fee-table" aria-labelledby={caption ? undefined : labelledBy}>
-    {caption && <caption>{caption}</caption>}
+  <table class="fee-table" aria-labelledby={labelledBy}>
     <thead>
       <tr>
         <th scope="col">{P.colAgeGroup}</th>
@@ -77,12 +77,15 @@ const shown =
     margin-top: 1.5rem;
     box-shadow: var(--shadow-card);
   }
-  .fee-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-  .fee-table caption {
-    caption-side: top; text-align: left;
-    padding: 0.8rem 1rem 0.4rem;
-    font-weight: 700; color: var(--deep-river);
+  /* The small Boys / Girls heading over a Competitive table, set close to its own table. */
+  .table-heading {
+    margin: 1.75rem 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem; font-weight: 700; line-height: 1.3;
+    color: var(--deep-river);
   }
+  .table-heading + .fee-table-wrap { margin-top: 0.5rem; }
+  .fee-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
   .fee-table th, .fee-table td {
     padding: 0.55rem 0.85rem;
     border-bottom: 1px solid var(--hairline);
@@ -92,23 +95,10 @@ const shown =
   .fee-table tbody th { color: var(--deep-river); font-weight: 700; }
   .fee-table tbody tr:last-child th, .fee-table tbody tr:last-child td { border-bottom: none; }
   .fee-table .num { text-align: right; white-space: nowrap; }
-  /* Same callout as the note in src/components/OfferingsOverview.astro: body size, full contrast. */
-  .new-division-note {
-    margin: 1.5rem 0 0;
-    padding: 0.85rem 1rem;
-    background: var(--white);
-    color: var(--ink);
-    font-size: 1rem;
-    border: 2px solid var(--sunshine);
-    border-left-width: 6px;
-    border-radius: 8px;
-    max-width: 760px;
-  }
 
   /* Phone: each row becomes a stacked card with its own labels. */
   @media (max-width: 640px) {
     .fee-table-wrap { background: transparent; border: none; box-shadow: none; }
-    .fee-table caption { display: block; padding: 0 0 0.6rem; font-size: 1.05rem; }
     .fee-table thead {
       position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0);
     }

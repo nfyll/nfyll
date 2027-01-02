@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import DivisionsTable from '../components/DivisionsTable.astro';
-import OfferingsOverview from '../components/OfferingsOverview.astro';
 import { clubCountWordTitle } from '../data/clubs';
 import { APPROVED, PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
 import { spring2027, formatSeasonDate, gameDayCount } from '../data/seasons/spring-2027';
@@ -171,15 +170,13 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
 
     <section id="divisions" class="divisions">
       <h2>{W.seasonDivisionsHeading}</h2>
-      <p class="lede">{W.seasonDivisionsLede}</p>
-      <OfferingsOverview />
       <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
       <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
-      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={false} />
+      <DivisionsTable labelledBy="divisions-competitive-boys" heading={W.competitiveBoysHeading} rows="competitive" players="Boys" showFees={false} />
+      <DivisionsTable labelledBy="divisions-competitive-girls" heading={W.competitiveGirlsHeading} rows="competitive" players="Girls" showFees={false} />
       <h3 id="divisions-recreational" class="tier-heading">{APPROVED.recreationalHeading}</h3>
       <p class="tier-text">{APPROVED.recreationalText}</p>
-      <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={false} />
-      <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={false} />
+      <DivisionsTable labelledBy="divisions-recreational" rows="recreational" showFees={false} />
       <p class="divisions-link"><a class="btn btn-text" href="/team-registration-2027#divisions">{W.seasonDivisionsFeesLink}</a></p>
     </section>
 
@@ -391,11 +388,11 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
   .band-8U { background: #663A96; color: #FFFFFF; }
   .band-6U { background: #F2C230; color: #103657; }
 
-  /* Divisions (the blocks are styled in src/components/OfferingsOverview.astro, the tables in
+  /* Divisions (the tables and the small Boys / Girls headings are styled in
      src/components/DivisionsTable.astro) */
   .divisions { scroll-margin-top: 5rem; }
   .divisions-link { margin: 0.6rem 0 0; }
-  /* The Recreational and Competitive headings, each with its approved line (Q843). */
+  /* The Competitive and Recreational headings, each with its approved line (Q843, Q875, Q876). */
   .tier-heading { margin: 2.25rem 0 0.35rem; font-size: 1.3rem; }
   .tier-text { margin: 0; max-width: 760px; }
 
