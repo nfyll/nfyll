@@ -16,7 +16,7 @@ small league of less than 10 clubs that have been together for many years withou
 
 | # | Card | For | What it does | Waits on |
 |---|---|---|---|---|
-| 1 | [`NFLLSITESCHEDULE`](01-NFLLSITESCHEDULE.md) | schedule due 2027-02-26; first games 2027-03-06 | The Schedule page and the home page lead to the league's own Spring 2027 game schedule; the 2026 archive stays | the schedule address answering (hand step L1), checked by the orchestrator |
+| 1 | [`NFLLSITESCHEDULE`](01-NFLLSITESCHEDULE.md) | schedule due 2027-02-28; first games 2027-03-06 | The Schedule page and the home page lead to the league's own Spring 2027 game schedule; the 2026 archive stays | the schedule address answering (hand step L1), checked by the orchestrator |
 
 ## Rules for every card
 

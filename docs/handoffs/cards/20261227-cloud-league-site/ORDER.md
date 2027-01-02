@@ -53,7 +53,7 @@ Cards 16 to 21 are small; leaving them for later does no harm.
 | now | 7, 14, 18; 5 and 9 to build | they wait on nothing to build and touch no file of each other's |
 | after `NFLLSITEPREVIEWDOCS` | 6 | the same workflow file; best before the run of merges it protects |
 | published by Wed 2027-02-17 | 1 | registration closes that night |
-| published by Fri 2027-02-26 | 2 | the game schedule is due |
+| published by Sun 2027-02-28 | 2 | the game schedule is due |
 | before Sat 2027-03-06 | 3, 4 | the first games |
 | any time after their waits | the rest | no date |
 

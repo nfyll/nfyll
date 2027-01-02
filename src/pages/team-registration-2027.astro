@@ -25,6 +25,7 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
   { date: D.registrationCloses, label: P.dateCloses, meta: formatSeasonDate(D.registrationCloses) },
   { date: D.newDivisionsConfirmedBy, label: P.dateNewDivisions, meta: formatSeasonDate(D.newDivisionsConfirmedBy) },
   { date: D.practicesWeekOf, label: P.datePractices, meta: P.datePracticesMeta },
+  { date: D.rostersDueBy, label: P.dateRosters, meta: P.dateRostersMeta },
   { date: D.scheduleOutBy, label: P.dateSchedule, meta: P.dateScheduleMeta },
   { date: D.openingDay, label: P.dateOpeningDay, meta: formatSeasonDate(D.openingDay) },
   { date: D.jamboree, label: P.dateJamboree, meta: formatSeasonDate(D.jamboree) },
@@ -94,8 +95,13 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
     <section id="divisions" class="divisions">
       <h2>{P.divisionsHeading}</h2>
       <p class="lede">{P.divisionsLede}</p>
+      <h3 id="divisions-recreational" class="tier-heading">{APPROVED.recreationalHeading}</h3>
+      <p class="tier-text">{APPROVED.recreationalText}</p>
       <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={true} />
       <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={true} showNote={true} />
+      <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
+      <p class="tier-text">{APPROVED.competitiveText}</p>
+      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={true} />
     </section>
 
     <section class="rules">
@@ -292,7 +298,10 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
 
   /* Divisions and fees */
   .divisions { scroll-margin-top: 5rem; }
-  /* The two tables and the note above the new-divisions table are styled in src/components/DivisionsTable.astro. */
+  /* The Recreational and Competitive headings, each with its approved line (Q843). */
+  .tier-heading { margin: 2.25rem 0 0.35rem; font-size: 1.3rem; }
+  .tier-text { margin: 0; max-width: 760px; }
+  /* The tables and the note above the new-divisions table are styled in src/components/DivisionsTable.astro. */
 
   /* Playing rules */
   .rules-list {
