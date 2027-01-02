@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import LegalNames from '../components/LegalNames.astro';
 import { clubCountWordTitle } from '../data/clubs';
 import { spring2027 } from '../data/seasons/spring-2027';
+import { LEAGUE_CONTACT } from '../data/contact';
 
 // Division label: Grade, Class, Age (Dave Vernon, 2026-11-08, issue #12).
 // Class years roll each season: class = season year + 12 - grade (PK = -1, K = 0).
@@ -104,7 +105,7 @@ const divisionLabel = (lo: number, hi: number, age: string) => {
           <p><a href="mailto:vernon@nfyll.org">vernon@nfyll.org</a></p>
         </div>
       </div>
-      <p>Email <a href="mailto:board@nfyll.org">board@nfyll.org</a> for any league inquiry. Please direct registration / your-team-specific questions to your member club first.</p>
+      <p>Email <a href={`mailto:${LEAGUE_CONTACT}`}>{LEAGUE_CONTACT}</a> for any league inquiry. Please direct registration / your-team-specific questions to your member club first.</p>
     </section>
 
     <aside class="legal-card">

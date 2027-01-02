@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { LEAGUE_CONTACT } from '../data/contact';
 ---
 <Base title="Contact" active="/contact">
   <section class="page-hero">
@@ -13,9 +14,9 @@ import Base from '../layouts/Base.astro';
   <div class="container">
     <div class="contact-grid">
       <div class="contact-card primary">
-        <h3>Email the board</h3>
+        <h3>Email the league</h3>
         <p>For league operations, sponsorships, scheduling questions, or anything that doesn't belong to a specific member club.</p>
-        <a class="btn btn-primary" href="mailto:board@nfyll.org">board@nfyll.org</a>
+        <a class="btn btn-primary" href={`mailto:${LEAGUE_CONTACT}`}>{LEAGUE_CONTACT}</a>
       </div>
 
       <div class="contact-card">

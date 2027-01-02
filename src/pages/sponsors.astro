@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import LegalNames from '../components/LegalNames.astro';
 import { clubCountWord } from '../data/clubs';
+import { LEAGUE_CONTACT } from '../data/contact';
 ---
 <Base title="Sponsors" active="/sponsors">
   <section class="page-hero">
@@ -55,7 +56,7 @@ import { clubCountWord } from '../data/clubs';
         </div>
       </div>
       <p class="cta-line">
-        Interested? Email <a href="mailto:board@nfyll.org?subject=Sponsorship%20inquiry">board@nfyll.org</a> — we'll send a one-page summary + the W-9 / 501(c)(3) letter on request.
+        Interested? Email <a href={`mailto:${LEAGUE_CONTACT}?subject=Sponsorship%20inquiry`}>{LEAGUE_CONTACT}</a> — we'll send a one-page summary + the W-9 / 501(c)(3) letter on request.
       </p>
     </section>
 
