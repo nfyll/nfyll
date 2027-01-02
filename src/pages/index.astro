@@ -12,6 +12,7 @@ import {
 } from '../lib/leagueops';
 import { spring2027, formatSeasonDate, gameDayCount } from '../data/seasons/spring-2027';
 import { PROPOSED_OTHER_PAGES as W } from '../data/seasons/spring-2027-team-registration';
+import GetTheApp from '../components/GetTheApp.astro';
 
 const active = await getActiveSeasons();
 const inSeason = active.length > 0;
@@ -124,6 +125,8 @@ const subhead = inSeason
         <p style="margin-top: 1rem;"><a href="/schedule">Full schedule →</a></p>
       </section>
     )}
+
+    <GetTheApp />
 
     {/* What is NFYLL — 3 info nuggets at a glance */}
     <section class="nuggets">

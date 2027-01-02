@@ -28,6 +28,34 @@ import { formatSeasonDate } from './spring-2027';
 export const REGISTRATION_APP_URL = 'https://register.northfloridalacrosse.com/';
 
 /* ------------------------------------------------------------------ */
+/* The league's phone app in the stores (card NFLLSITEGETAPP)          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The app's two store addresses. Both stay `null` until the app is live in BOTH stores (the
+ * orchestrator reads the two public store pages and gives these). While either is `null`,
+ * nothing about the app is shown on any page.
+ */
+export const APP_STORE_URL: string | null = null;
+export const GOOGLE_PLAY_URL: string | null = null;
+/** The app's Apple number (digits only), for Safari's own app bar on /schedule. `null` = no bar. */
+export const APPLE_APP_ID: string | null = null;
+
+/** True only once both store addresses are set: the condition for showing the app anywhere. */
+export const APP_IN_BOTH_STORES = APP_STORE_URL !== null && GOOGLE_PLAY_URL !== null;
+
+/**
+ * APPROVED 2026-12-24 by the league president (Q224 App D: "Claude uses them as written
+ * (Recommended)"). Copied exactly; do not edit without a new approval.
+ */
+export const APPROVED_APP_WORDS = {
+  heading: 'Get the NF LAX app',
+  line: 'The game schedule on your phone, free, with no sign-in needed.',
+  appStoreLink: 'App Store',
+  googlePlayLink: 'Google Play',
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Dates (date-only ISO strings, league dates in America/New_York)     */
 /* ------------------------------------------------------------------ */
 

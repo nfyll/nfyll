@@ -8,6 +8,8 @@ import {
   getSeasonSchedule,
 } from '../lib/leagueops';
 import { spring2027, formatSeasonDate } from '../data/seasons/spring-2027';
+import GetTheApp from '../components/GetTheApp.astro';
+import { APP_IN_BOTH_STORES, APPLE_APP_ID } from '../data/seasons/spring-2027-team-registration';
 
 // Spring 2027 dates stay off this page until the board approves them.
 const announced = !spring2027.draft;
@@ -42,6 +44,9 @@ const showingArchive = !inSeason && lastSeason && games.length > 0;
 const totalGames = games.length;
 ---
 <Base title="Schedule" active="/schedule">
+  {APP_IN_BOTH_STORES && APPLE_APP_ID && (
+    <meta slot="head" name="apple-itunes-app" content={`app-id=${APPLE_APP_ID}`} />
+  )}
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">{showingArchive ? 'ARCHIVE' : (inSeason ? 'IN SEASON' : 'OFF-SEASON')}</span>
@@ -59,6 +64,12 @@ const totalGames = games.length;
       )}
     </div>
   </section>
+
+  {APP_IN_BOTH_STORES && (
+    <div class="container">
+      <GetTheApp />
+    </div>
+  )}
 
   {orderedGroups.length > 0 && (
     <nav class="day-jumper" aria-label="Jump to game day">
