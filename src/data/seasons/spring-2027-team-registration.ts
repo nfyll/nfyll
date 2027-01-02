@@ -110,14 +110,14 @@ export const DIVISIONS: readonly Division[] = [
  * longer 8v8 $1,600 (Q858, Q861). Grades are those of the Recreational rows of the same age group.
  */
 export const COMPETITIVE_DIVISIONS: readonly CompetitiveDivision[] = [
-  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '7v7', feeDollars: 1600 },
-  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '10v10', feeDollars: 1900 },
-  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '10v10', feeDollars: 1900 },
-  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '10v10', feeDollars: 1900 },
-  { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '8v8', feeDollars: 1600 },
-  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '12v12', feeDollars: 1900 },
-  { ageGroup: '12U', grades: '5th & 6th', players: 'Girls', format: '12v12', feeDollars: 1900 },
-  { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 1900 },
+  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '7v7', feeDollars: 1725 },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '10v10', feeDollars: 2175 },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '10v10', feeDollars: 2175 },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '10v10', feeDollars: 2175 },
+  { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '8v8', feeDollars: 1725 },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '12v12', feeDollars: 2175 },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Girls', format: '12v12', feeDollars: 2175 },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 2175 },
 ];
 
 /** "$1,150" */
