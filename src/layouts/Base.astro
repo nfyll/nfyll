@@ -264,7 +264,7 @@ const navLinks: Array<{ href: string; label: string }> = [
       gap: 2rem;
       align-items: start;
     }
-    .site-footer h4 {
+    .site-footer h2 {
       color: white;
       font-family: Georgia, 'Times New Roman', serif;
       font-variation-settings: 'opsz' 24;
@@ -272,6 +272,7 @@ const navLinks: Array<{ href: string; label: string }> = [
       font-weight: 600;
       letter-spacing: 0.04em;
       margin: 0 0 0.65rem;
+      line-height: 1.55;
       text-transform: uppercase;
     }
     .site-footer ul { list-style: none; margin: 0; padding: 0; }
@@ -359,13 +360,13 @@ const navLinks: Array<{ href: string; label: string }> = [
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <h4>North Florida Lacrosse League</h4>
+        <h2>North Florida Lacrosse League</h2>
         <p style="margin: 0; font-size: 0.8rem; color: rgba(255,255,255,0.55);">
           A 501(c)(3) nonprofit. Youth lacrosse for boys and girls, grades PK–8, across northeast Florida.
         </p>
       </div>
       <div>
-        <h4>League</h4>
+        <h2>League</h2>
         <ul>
           <li><a href="/about">About</a></li>
           <li><a href="/clubs">Member Clubs</a></li>
@@ -376,7 +377,7 @@ const navLinks: Array<{ href: string; label: string }> = [
         </ul>
       </div>
       <div>
-        <h4>Visit + Contact</h4>
+        <h2>Visit + Contact</h2>
         <ul>
           <li>Julington Creek Plantation Park</li>
           <li style="font-size: 0.8rem; color: rgba(255,255,255,0.55);">3060 Racetrack Rd · St. Johns, FL 32259</li>
@@ -432,7 +433,10 @@ const navLinks: Array<{ href: string; label: string }> = [
         if (!nav.contains(e.target) && e.target !== btn) setOpen(false);
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setOpen(false);
+        if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+          setOpen(false);
+          btn.focus(); // the links just hid; put the keyboard back on the Menu button
+        }
       });
     })();
   </script>

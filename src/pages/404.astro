@@ -1,11 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page Not Found">
+<Base title="Page Not Found" active="">
   <div class="container">
-    <h2>Page not found</h2>
+    <h1>Page not found</h1>
     <p>
       That page doesn't exist. <a href="/">Back to home →</a>
     </p>
   </div>
 </Base>
+<style>
+  /* The page's one heading is an h1 (for screen readers and search engines), sized and
+     spaced as the h2 it used to be, so the page looks the same. */
+  h1 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    margin: 2.5rem 0 1rem;
+    line-height: 1.15;
+  }
+</style>

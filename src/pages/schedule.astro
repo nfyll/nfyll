@@ -64,11 +64,11 @@ const totalGames = games.length;
     <nav class="day-jumper" aria-label="Jump to game day">
       <div class="container day-jumper-inner">
         <span class="day-jumper-label">Jump to</span>
-        <div class="day-jumper-pills" role="list">
+        <ul class="day-jumper-pills">
           {orderedGroups.map(([slug, group]) => (
-            <a href={`#${slug}`} class="day-pill" role="listitem">{group.shortKey}</a>
+            <li><a href={`#${slug}`} class="day-pill">{group.shortKey}</a></li>
           ))}
-        </div>
+        </ul>
         <div class="club-filter-wrap">
           <label for="club-filter" class="sr-only">Filter by club</label>
           <select id="club-filter" class="club-filter">
@@ -138,7 +138,9 @@ const totalGames = games.length;
   .day-jumper-pills {
     display: flex; flex-wrap: wrap; gap: 0.4rem;
     flex: 1;
+    list-style: none; margin: 0; padding: 0;
   }
+  .day-jumper-pills li { display: flex; }
   .day-pill {
     padding: 0.35rem 0.7rem;
     border-radius: 999px;
