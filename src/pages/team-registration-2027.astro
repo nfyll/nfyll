@@ -24,7 +24,7 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
 const keyDates: Array<{ date: string; label: string; meta: string; accent?: boolean }> = [
   { date: D.registrationOpens, label: P.dateOpens, meta: formatSeasonDate(D.registrationOpens), accent: true },
   { date: D.registrationCloses, label: P.dateCloses, meta: formatSeasonDate(D.registrationCloses) },
-  { date: D.newDivisionsConfirmedBy, label: P.dateNewDivisions, meta: formatSeasonDate(D.newDivisionsConfirmedBy) },
+  { date: D.divisionsConfirmedBy, label: P.dateDivisionsConfirmed, meta: formatSeasonDate(D.divisionsConfirmedBy) },
   { date: D.practicesWeekOf, label: P.datePractices, meta: P.datePracticesMeta },
   { date: D.rostersDueBy, label: P.dateRosters, meta: P.dateRostersMeta },
   { date: D.scheduleOutBy, label: P.dateSchedule, meta: P.dateScheduleMeta },
@@ -64,9 +64,9 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
         <p>{P.glanceClosesText}</p>
       </div>
       <div class="glance-card">
-        <span class="glance-eyebrow">{P.glanceNewDivisionsLabel}</span>
-        <h3>{formatSeasonDate(D.newDivisionsConfirmedBy)}</h3>
-        <p>{P.glanceNewDivisionsText}</p>
+        <span class="glance-eyebrow">{P.glanceDivisionsConfirmedLabel}</span>
+        <h3>{formatSeasonDate(D.divisionsConfirmedBy)}</h3>
+        <p>{P.glanceDivisionsConfirmedText}</p>
       </div>
       <div class="glance-card">
         <span class="glance-eyebrow">{P.glanceOpeningDayLabel}</span>
@@ -98,11 +98,11 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
       <p class="lede">{P.divisionsLede}</p>
       <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
       <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
-      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={true} />
+      <DivisionsTable labelledBy="divisions-competitive-boys" heading={W.competitiveBoysHeading} rows="competitive" players="Boys" showFees={true} />
+      <DivisionsTable labelledBy="divisions-competitive-girls" heading={W.competitiveGirlsHeading} rows="competitive" players="Girls" showFees={true} />
       <h3 id="divisions-recreational" class="tier-heading">{APPROVED.recreationalHeading}</h3>
       <p class="tier-text">{APPROVED.recreationalText}</p>
-      <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={true} />
-      <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={true} showNote={true} />
+      <DivisionsTable labelledBy="divisions-recreational" rows="recreational" showFees={true} />
     </section>
 
     <section class="rules">
@@ -299,10 +299,10 @@ const keyDates: Array<{ date: string; label: string; meta: string; accent?: bool
 
   /* Divisions and fees */
   .divisions { scroll-margin-top: 5rem; }
-  /* The Recreational and Competitive headings, each with its approved line (Q843). */
+  /* The Competitive and Recreational headings, each with its approved line (Q843, Q875, Q876). */
   .tier-heading { margin: 2.25rem 0 0.35rem; font-size: 1.3rem; }
   .tier-text { margin: 0; max-width: 760px; }
-  /* The tables and the note above the new-divisions table are styled in src/components/DivisionsTable.astro. */
+  /* The tables and the small Boys / Girls headings are styled in src/components/DivisionsTable.astro. */
 
   /* Playing rules */
   .rules-list {

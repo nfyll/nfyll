@@ -1,19 +1,26 @@
 ---
 /*
- * What the league offers in Spring 2027, as two blocks of equal weight: "Standard Divisions" and
- * "New for Spring 2027". Rendered from DIVISIONS in src/data/seasons/spring-2027-team-registration.ts;
- * no division, grade or format is typed here or in a page, so a change to DIVISIONS changes the cards.
+ * What the league offers in Spring 2027, in two blocks (owner, Q874, Q878, 2027-01-02):
+ *   1. "Competitive": its heading, APPROVED.competitiveText, and one card whose eight chips are the
+ *      Competitive divisions ("8U Boys 7v7" ... "14U Girls 12v12"), in COMPETITIVE_DIVISIONS order.
+ *      The card has no title.
+ *   2. "Recreational": its heading, APPROVED.recreationalText, and the Recreational cards.
+ * Rendered from src/data/seasons/spring-2027-team-registration.ts; no division, grade or format is
+ * typed here or in a page, so a change to the data changes the cards.
  *
- * Used on the home page (with links) and at the top of the divisions section on /spring-2027
- * (without them). No fees: fees appear only on /team-registration-2027.
+ * Used on the home page only (since 2027-01-02, Q873, /spring-2027 shows its tables instead). No
+ * fees: fees appear only on /team-registration-2027.
  *
- * The new divisions are grouped into four cards: Girls, Co-ed, Boys 7v7 and Boys Sixes. The build
- * stops with an error if a new division fits none of them, so no division can drop off the page.
+ * Recreational cards: each division marked `ownCard` has a card of its own (age group, format,
+ * grades); the others are grouped into four cards: Girls, Co-ed, Boys 7v7 and Boys Sixes. The build
+ * stops with an error if a division fits none of them, so no division can drop off the page.
  *
- * Headings: the page supplies the h2; the blocks are h3 and the cards h4.
+ * Headings: the page supplies the h2; the blocks are h3 and the titled cards h4.
  */
+import BoldPhrase from './BoldPhrase.astro';
 import {
   APPROVED,
+  COMPETITIVE_DIVISIONS,
   DIVISIONS,
   PROPOSED_OTHER_PAGES as W,
   type Division,
@@ -32,9 +39,10 @@ interface Chip {
   text: string;
 }
 interface Card {
-  /** Shown before the title, inside the heading (standard cards: the age group). */
+  /** Shown before the title, inside the heading (the cards of their own: the age group). */
   titleChip?: Chip;
-  title: string;
+  /** Leave it out for a card with no heading (the Competitive card). */
+  title?: string;
   chips: Chip[];
   detail?: string;
 }
@@ -52,8 +60,8 @@ const listWords = (items: string[]) =>
 const gradeWords = (grades: string) =>
   /^\d/.test(grades) ? `Grades ${grades}` : grades.replace(/\bK$/, 'Kindergarten');
 
-const standard = DIVISIONS.filter((d) => d.standard);
-const added = DIVISIONS.filter((d) => !d.standard);
+const own = DIVISIONS.filter((d) => d.ownCard);
+const added = DIVISIONS.filter((d) => !d.ownCard);
 
 const girls = added.filter((d) => d.players === 'Girls');
 const coed = added.filter((d) => d.players === 'Co-ed');
@@ -64,7 +72,7 @@ const grouped = new Set<Division>([...girls, ...coed, ...boys7v7, ...boysSixes])
 const ungrouped = added.filter((d) => !grouped.has(d));
 if (ungrouped.length > 0) {
   throw new Error(
-    `OfferingsOverview: new division(s) not shown on any card: ${ungrouped
+    `OfferingsOverview: Recreational division(s) not shown on any card: ${ungrouped
       .map((d) => `${d.ageGroup} ${d.players} ${d.format}`)
       .join('; ')}. Add a card for them.`,
   );
@@ -75,7 +83,11 @@ if (coedGroups.some((g) => !W.offersCoedTitle.startsWith(`${g} `))) {
   throw new Error(`OfferingsOverview: the Co-ed title "${W.offersCoedTitle}" does not match the Co-ed age groups ${coedGroups.join(', ')}.`);
 }
 
-const standardCards: Card[] = standard.map((d) => ({
+const competitiveCard: Card = {
+  chips: COMPETITIVE_DIVISIONS.map((d) => ({ group: d.ageGroup, text: `${d.ageGroup} ${d.players} ${d.format}` })),
+};
+
+const ownCards: Card[] = own.map((d) => ({
   titleChip: { group: d.ageGroup, text: d.ageGroup },
   title: `${d.players} ${d.format}`,
   chips: [],
@@ -83,7 +95,7 @@ const standardCards: Card[] = standard.map((d) => ({
 }));
 
 const coedGrades = [...new Set(coed.map((d) => gradeWords(d.grades)))];
-const newCards: Card[] = [
+const groupedCards: Card[] = [
   {
     title: W.offersGirlsTitle,
     chips: girls.map((d) => ({ group: d.ageGroup, text: `${d.ageGroup} ${d.format}` })),
@@ -103,29 +115,29 @@ const newCards: Card[] = [
   },
 ].filter((c) => c.chips.length > 0);
 
-// Lets the two blocks share row lines on a wide screen, so the cards line up side by side.
-const cardRows = Math.ceil(Math.max(standardCards.length, newCards.length) / 2);
 const blocks = [
-  { key: 'standard', heading: W.offersStandardHeading, cards: standardCards },
-  { key: 'new', heading: W.offersNewHeading, cards: newCards },
+  { key: 'competitive', heading: APPROVED.competitiveHeading, cards: [competitiveCard] },
+  { key: 'recreational', heading: APPROVED.recreationalHeading, cards: [...ownCards, ...groupedCards] },
 ] as const;
 ---
-<div class="offers" style={`--card-rows: ${cardRows}; --block-rows: ${cardRows + 2};`}>
+<div class="offers">
   {blocks.map((b) => (
     <div class={`offers-block offers-${b.key}`}>
       <h3>{b.heading}</h3>
-      {b.key === 'standard' ? (
-        <p class="offers-intro">{W.offersStandardText}</p>
+      {b.key === 'competitive' ? (
+        <p class="offers-intro"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
       ) : (
-        <p class="offers-intro offers-note">{APPROVED.newDivisionNote}</p>
+        <p class="offers-intro">{APPROVED.recreationalText}</p>
       )}
       <ul class="offers-cards">
         {b.cards.map((c) => (
           <li class="offer-card">
-            <h4 class="offer-title">
-              {c.titleChip && <span class={`chip band-${c.titleChip.group}`}>{c.titleChip.text}</span>}
-              {c.title}
-            </h4>
+            {c.title && (
+              <h4 class="offer-title">
+                {c.titleChip && <span class={`chip band-${c.titleChip.group}`}>{c.titleChip.text}</span>}
+                {c.title}
+              </h4>
+            )}
             {(c.chips.length > 0 || c.detail) && (
               <div class="offer-meta">
                 {c.chips.length > 0 && (
@@ -150,49 +162,25 @@ const blocks = [
 )}
 
 <style>
+  /* The two blocks one above the other: Competitive, then Recreational. */
   .offers {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 2.25rem;
     margin: 1.25rem 0 0;
   }
   .offers-block { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
 
-  /* Wide screen: the blocks side by side, sharing rows so headings, intros and cards line up. */
-  @media (min-width: 900px) {
-    .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
-    @supports (grid-template-rows: subgrid) {
-      .offers {
-        grid-template-rows: auto auto repeat(var(--card-rows), auto);
-        row-gap: 0.9rem;
-      }
-      .offers-block {
-        display: grid;
-        grid-row: span var(--block-rows);
-        grid-template-rows: subgrid;
-      }
-      .offers-cards { grid-row: span var(--card-rows); grid-template-rows: subgrid; }
-    }
-  }
-
-  /* Both block headings: same size, same weight; only the accent colour differs. */
+  /* Both block headings: same size, same weight, same accent. */
   .offers-block h3 {
     margin: 0;
     font-size: clamp(1.3rem, 2vw, 1.6rem);
     padding-bottom: 0.45rem;
     border-bottom: 4px solid var(--river-blue);
   }
-  .offers-new h3 { border-bottom-color: var(--sunshine); }
 
   /* Body size, full contrast, in both blocks. */
-  .offers-intro { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.55; }
-  .offers-note {
-    background: var(--white);
-    border: 2px solid var(--sunshine);
-    border-left-width: 6px;
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-  }
+  .offers-intro { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.55; max-width: 760px; }
 
   .offers-cards {
     list-style: none; margin: 0; padding: 0;
@@ -200,7 +188,9 @@ const blocks = [
     grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
-  @media (min-width: 520px) { .offers-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Recreational: two cards a row from 520 px, four from 900 px (each as wide as before). */
+  @media (min-width: 520px) { .offers-recreational .offers-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .offers-recreational .offers-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .offer-card {
     background: var(--white);
@@ -211,8 +201,9 @@ const blocks = [
     box-shadow: var(--shadow-card);
     display: flex; flex-direction: column; gap: 0.55rem;
   }
-  @media (min-width: 520px) { .offer-card { min-height: 7rem; } }
-  .offers-new .offer-card { border-top-color: var(--sunshine); }
+  @media (min-width: 520px) { .offers-recreational .offer-card { min-height: 7rem; } }
+  /* The one Competitive card: narrow enough that its chips fall into a Boys row and a Girls row on a wide screen. */
+  .offers-competitive .offer-card { max-width: 40rem; }
 
   .offer-title {
     margin: 0;

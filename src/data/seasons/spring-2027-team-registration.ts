@@ -34,7 +34,7 @@ export const REGISTRATION_APP_URL = 'https://register.northfloridalacrosse.com/'
 export const TEAM_REGISTRATION_DATES = {
   registrationOpens: '2027-02-06', // Saturday
   registrationCloses: '2027-02-20', // Saturday
-  newDivisionsConfirmedBy: '2027-02-21', // Sunday, the day after registration closes (owner, Q780, 2027-01-01)
+  divisionsConfirmedBy: '2027-02-21', // Sunday, the day after registration closes (owner, Q780, 2027-01-01)
   practicesWeekOf: '2027-02-22', // the suggested practice start (clubs set their own schedules)
   rostersDueBy: '2027-02-26', // Friday: a team's roster is due to be scheduled (owner, Q819 and Q842, 2027-01-01)
   scheduleOutBy: '2027-02-28', // Sunday (owner moved it from Friday 2027-02-26, Q818 and Q842, 2027-01-01)
@@ -64,47 +64,55 @@ export interface Division {
   format: string;
   /** Fee per team, in whole US dollars. */
   feeDollars: number;
-  /** true for the four standard divisions; every other division is a new division. */
-  standard: boolean;
+  /**
+   * Layout only, not a kind of division: true gives the division a card of its own on the home
+   * page (src/components/OfferingsOverview.astro: the age group, the format and the grades); every
+   * other Recreational division is shown on a shared card (Girls, Co-ed, Boys 7v7, Boys Sixes).
+   * Since 2027-01-02 (owner, Q872) the site no longer tells divisions apart as standard and new:
+   * every division needs at least 4 teams to go ahead.
+   */
+  ownCard: boolean;
 }
 
-/** A Competitive division: every one is new (Q843), so it has no standard/new split. */
-export type CompetitiveDivision = Omit<Division, 'standard'>;
+/** A Competitive division (Q843). Each is a row of the Boys or Girls table and a chip on the home page. */
+export type CompetitiveDivision = Omit<Division, 'ownCard'>;
 
 /**
  * The Recreational divisions: the Spring 2027 offerings from the platform's
- * `SPRING_2027_OFFERINGS`, listed by age group (standard division first, then the other Boys
- * formats, then Girls). Platform rules set `boys` / `girls` / `coed` is shown as Boys / Girls / Co-ed.
+ * `SPRING_2027_OFFERINGS`, in age order 6U to 14U, and within an age group Boys, then Girls, then
+ * Co-ed. Platform rules set `boys` / `girls` / `coed` is shown as Boys / Girls / Co-ed. Since
+ * 2027-01-02 (owner, Q876) the pages show them in one Recreational table, in this order.
  *
  * Since 2027-01-01 (owner, Q843) Boys 8U 7v7 is no longer in this list: it is offered only as a
  * Competitive division (COMPETITIVE_DIVISIONS). Since 2027-01-02 (owner, Q855 and Q857) Boys 8U
- * Sixes is no longer offered at all. The other fourteen rows, their fees and their standard/new
- * split are unchanged.
+ * Sixes is no longer offered at all. The other fourteen rows and their fees are unchanged.
  */
 export const DIVISIONS: readonly Division[] = [
-  { ageGroup: '6U', grades: 'Pre-K & K', players: 'Co-ed', format: '4v4', feeDollars: 995, standard: false },
+  { ageGroup: '6U', grades: 'Pre-K & K', players: 'Co-ed', format: '4v4', feeDollars: 995, ownCard: false },
 
-  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '4v4', feeDollars: 995, standard: true },
-  { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '4v4', feeDollars: 995, standard: false },
+  { ageGroup: '8U', grades: '1st & 2nd', players: 'Boys', format: '4v4', feeDollars: 995, ownCard: true },
+  { ageGroup: '8U', grades: '1st & 2nd', players: 'Girls', format: '4v4', feeDollars: 995, ownCard: false },
 
-  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '7v7', feeDollars: 1150, standard: true },
-  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: 'Sixes', feeDollars: 1150, standard: false },
-  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '8v8', feeDollars: 1150, standard: false },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: '7v7', feeDollars: 1150, ownCard: true },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Boys', format: 'Sixes', feeDollars: 1150, ownCard: false },
+  { ageGroup: '10U', grades: '3rd & 4th', players: 'Girls', format: '8v8', feeDollars: 1150, ownCard: false },
 
-  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '10v10', feeDollars: 1450, standard: true },
-  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '7v7', feeDollars: 1450, standard: false },
-  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: 'Sixes', feeDollars: 1450, standard: false },
-  { ageGroup: '12U', grades: '5th & 6th', players: 'Girls', format: '12v12', feeDollars: 1450, standard: false },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '10v10', feeDollars: 1450, ownCard: true },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: '7v7', feeDollars: 1450, ownCard: false },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Boys', format: 'Sixes', feeDollars: 1450, ownCard: false },
+  { ageGroup: '12U', grades: '5th & 6th', players: 'Girls', format: '12v12', feeDollars: 1450, ownCard: false },
 
-  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '10v10', feeDollars: 1450, standard: true },
-  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '7v7', feeDollars: 1450, standard: false },
-  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: 'Sixes', feeDollars: 1450, standard: false },
-  { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 1450, standard: false },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '10v10', feeDollars: 1450, ownCard: true },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: '7v7', feeDollars: 1450, ownCard: false },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Boys', format: 'Sixes', feeDollars: 1450, ownCard: false },
+  { ageGroup: '14U', grades: '7th & 8th', players: 'Girls', format: '12v12', feeDollars: 1450, ownCard: false },
 ];
 
 /**
  * The Competitive divisions, in the order the owner approved them (Q843, 2027-01-01): Boys rows
- * 8U, 10U, 12U, 14U, then Girls rows 8U, 10U, 12U, 14U. Fee = the Recreational price of the same
+ * 8U, 10U, 12U, 14U, then Girls rows 8U, 10U, 12U, 14U. Since 2027-01-02 (owner, Q872) the pages
+ * show them in two tables, under the headings "Boys" and "Girls"; the home page shows them as the
+ * eight chips of one card (Q874), in this order. Fee = the Recreational price of the same
  * format + $50 a game for 9 games (Q824, Q829, Q831): $1,150 + $450 and $1,450 + $450. Changed
  * 2027-01-02 by the owner: 8U Girls 8v8 $1,600 added (Q857), and 10U Girls is 12v12 $1,900, no
  * longer 8v8 $1,600 (Q858, Q861). Grades are those of the Recreational rows of the same age group.
@@ -133,14 +141,6 @@ export const formatFee = (dollars: number) => `$${dollars.toLocaleString('en-US'
  */
 export const APPROVED = {
   /**
-   * Platform `MIN_TEAMS_NOTE`. Approved 2026-11-22; this text approved again 2026-11-23,
-   * replacing the 2026-11-22 note. Shown at normal body size in a bordered callout: under the
-   * "New for Spring 2027" heading of OfferingsOverview (home page, /spring-2027), and above the
-   * new-divisions table on /team-registration-2027. Never in small type.
-   */
-  newDivisionNote:
-    'New division. Each division requires at least 4 teams in order to go ahead. The league confirms two weeks before the first game. If it does not go ahead, your team can move to another division or get a full refund.',
-  /**
    * Platform `NEW_PROGRAM_NOTE`. Approved 2026-11-22; this form ("clubs" in place of
    * "programs") approved by the league president 2026-12-11.
    */
@@ -159,17 +159,21 @@ export const APPROVED = {
   withdrawalRefundNote:
     'Before the game schedule is released, a team that withdraws gets back everything it paid. After the schedule is released, the refund may be reduced. The league sets the amount: for example, when a game cannot be rescheduled, its referees must still be paid.',
   /**
-   * The two division tiers: headings and the line under each. Approved by the owner 2027-01-01
-   * (Q843). Shown in the divisions sections of
-   * /team-registration-2027 (with fees) and /spring-2027 (without them).
-   * The Competitive line approved by the owner 2027-01-02 (Q870): it adds "TRAVEL TEAMS WELCOME.",
-   * in capitals in the text itself, shown in bold (competitiveTextBold) wherever the line is shown.
+   * The two division tiers: headings and the line under each. Headings approved by the owner
+   * 2027-01-01 (Q843). Shown in the divisions sections of /team-registration-2027 (with fees) and
+   * /spring-2027 (without them), and in "What We Offer in Spring 2027" on the home page (Q874).
+   * Each line says what happens when a division has fewer than 4 teams; together they replace the
+   * platform's `MIN_TEAMS_NOTE`, which the site no longer shows (owner, Q872, Q876, 2027-01-02).
+   * The Competitive line approved by the owner 2027-01-02 (Q875, replacing Q870): "TRAVEL TEAMS
+   * WELCOME." is in capitals in the text itself, shown in bold (competitiveTextBold) wherever the
+   * line is shown. The Recreational line approved by the owner 2027-01-02 (Q876).
    */
   recreationalHeading: 'Recreational',
-  recreationalText: 'Balanced teams, as the league plays today. Scores and standings are not published.',
+  recreationalText:
+    'Balanced teams, as the league plays today. Scores and standings are not published. Each Recreational division needs at least 4 teams. If a Recreational division has fewer than 4 teams, its teams can move to another Recreational division or get a full refund.',
   competitiveHeading: 'Competitive',
   competitiveText:
-    'For teams of A-level competitive players, not balanced teams. TRAVEL TEAMS WELCOME. The score is kept, the league tracks standings, and the season ends in a championship on May 8. Each Competitive division is new and needs at least 4 teams.',
+    'For teams of A-level competitive players, not balanced teams. TRAVEL TEAMS WELCOME. The score is kept, the league tracks standings, and the season ends in a championship on May 8. Each Competitive division needs at least 4 teams. A Competitive division with fewer than 4 teams does not go ahead, and its teams get a full refund.',
   /** The part of competitiveText shown in bold (Q870). */
   competitiveTextBold: 'TRAVEL TEAMS WELCOME.',
 } as const;
@@ -202,8 +206,9 @@ export const PROPOSED = {
   glanceOpensText: 'Clubs register their teams online.',
   glanceClosesLabel: 'Registration Closes',
   glanceClosesText: 'The last day to register a team.',
-  glanceNewDivisionsLabel: 'New Divisions',
-  glanceNewDivisionsText: 'The league confirms which new divisions go ahead.',
+  // The two lines below are APPROVED by the owner 2027-01-02 (Q877).
+  glanceDivisionsConfirmedLabel: 'Divisions Confirmed',
+  glanceDivisionsConfirmedText: 'The league confirms which divisions go ahead.',
   glanceOpeningDayLabel: 'Opening Day',
   glanceOpeningDayText: 'First games of the season.',
 
@@ -211,7 +216,8 @@ export const PROPOSED = {
   datesHeading: 'Key Dates',
   dateOpens: 'Team registration opens',
   dateCloses: 'Team registration closes',
-  dateNewDivisions: 'The league confirms new divisions',
+  // APPROVED by the owner 2027-01-02 (Q877).
+  dateDivisionsConfirmed: 'The league confirms divisions',
   datePractices: 'Suggested practice start',
   datePracticesMeta: long(D.practicesWeekOf),
   // The two rows below are APPROVED by the owner 2027-01-01 (Q842):
@@ -296,15 +302,13 @@ export const PROPOSED_OTHER_PAGES = {
   // Added 2026-12-12, from the league president's words of that day: "programs offered is not
   // clear. Standard programming is visible but references to the new formats are hidden in the
   // fine text. Need to correct that". Home page (src/pages/index.astro): a section directly after
-  // the banner beneath the hero, shown once the season is announced. The two blocks and their
-  // cards come from src/components/OfferingsOverview.astro (also used on /spring-2027); every
-  // division, grade and format in them is read from DIVISIONS. APPROVED.newDivisionNote sits
-  // under the "New for Spring 2027" heading at normal size.
+  // the banner beneath the hero, shown once the season is announced. Its blocks and cards come
+  // from src/components/OfferingsOverview.astro; every division, grade and format in them is read
+  // from COMPETITIVE_DIVISIONS and DIVISIONS. Since 2027-01-02 (owner, Q874, Q878): the
+  // Competitive block first (heading, APPROVED.competitiveText, one card of eight chips), then the
+  // Recreational block (heading, APPROVED.recreationalText, the cards below).
   homeOffersHeading: 'What We Offer in Spring 2027',
   homeOffersLede: 'Every division below is available during team registration.',
-  offersStandardHeading: 'Standard Divisions',
-  offersStandardText: 'Offered every spring.',
-  offersNewHeading: 'New for Spring 2027',
   offersGirlsTitle: 'Girls Divisions',
   offersCoedTitle: '6U Co-ed',
   offersBoys7v7Title: 'Boys 7v7',
@@ -315,13 +319,13 @@ export const PROPOSED_OTHER_PAGES = {
 
   // Added 2026-12-10, from the league president's pop-up answer "Claude adds the full table".
   // Spring 2027 page (src/pages/spring-2027.astro): the divisions section after "Age Groups"
-  // and before "How to Sign Up". Since 2026-12-12: OfferingsOverview first, then two tables
-  // from DIVISIONS (no fees), standard divisions and new divisions. The captions are also used
-  // for the two tables (with fees) on /team-registration-2027.
+  // and before "How to Sign Up". Since 2027-01-02 (owner, Q872, Q873, Q876): the Competitive
+  // heading, its line and two tables (Boys, Girls), then the Recreational heading, its line and one
+  // table, all without fees; /team-registration-2027 shows the same tables with fees.
   seasonDivisionsHeading: 'Spring 2027 Divisions',
-  seasonDivisionsLede: 'Standard divisions are offered every spring. New divisions are listed in their own table.',
-  divisionsStandardCaption: 'Standard Divisions',
-  divisionsNewCaption: 'New Divisions for Spring 2027',
+  /** The small headings over the two Competitive tables (owner, Q872, 2027-01-02). */
+  competitiveBoysHeading: 'Boys',
+  competitiveGirlsHeading: 'Girls',
   /** Links to the divisions and fees on /team-registration-2027. */
   seasonDivisionsFeesLink: 'Team Fees and Registration →',
 } as const;
