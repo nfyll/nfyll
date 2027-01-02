@@ -1,0 +1,4 @@
+# The cards of this set and what each waits on (2026-12-27, main at 32560f2).
+# Format: set: card id | for | state | waits on
+fable: NFLLSITEPREVIEWDOCS | every site pull request        | ready | nothing
+fable: NFLLSITEOPENNOTICE  | registration 2027-01-04        | ready to build | publishing waits on the league president's approval of two PROPOSED sentences

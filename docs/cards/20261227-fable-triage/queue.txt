@@ -1,0 +1,4 @@
+# Cards that can start now (2026-12-27, main at 32560f2; open pull requests read: 41 to 53).
+# One card per line: path from docs/cards/, then card id.
+20261227-fable-triage/02-NFLLSITEPREVIEWDOCS.md NFLLSITEPREVIEWDOCS
+20261227-fable-triage/01-NFLLSITEOPENNOTICE.md NFLLSITEOPENNOTICE
