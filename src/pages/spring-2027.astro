@@ -173,13 +173,13 @@ const dayOf = (iso: string) => formatSeasonDate(iso, { day: 'numeric' });
       <h2>{W.seasonDivisionsHeading}</h2>
       <p class="lede">{W.seasonDivisionsLede}</p>
       <OfferingsOverview />
+      <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
+      <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
+      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={false} />
       <h3 id="divisions-recreational" class="tier-heading">{APPROVED.recreationalHeading}</h3>
       <p class="tier-text">{APPROVED.recreationalText}</p>
       <DivisionsTable caption={W.divisionsStandardCaption} rows="standard" showFees={false} />
       <DivisionsTable caption={W.divisionsNewCaption} rows="new" showFees={false} />
-      <h3 id="divisions-competitive" class="tier-heading">{APPROVED.competitiveHeading}</h3>
-      <p class="tier-text"><BoldPhrase text={APPROVED.competitiveText} bold={APPROVED.competitiveTextBold} /></p>
-      <DivisionsTable labelledBy="divisions-competitive" rows="competitive" showFees={false} />
       <p class="divisions-link"><a class="btn btn-text" href="/team-registration-2027#divisions">{W.seasonDivisionsFeesLink}</a></p>
     </section>
 
