@@ -1,0 +1,23 @@
+---
+/*
+ * A line of approved text with one phrase of it shown in bold (<strong>). The text stays whole in
+ * the data file, byte for byte as approved; this only wraps the phrase. The build fails if the
+ * phrase is not found in the text exactly once, so a later change to either cannot drop the bold
+ * without notice.
+ *
+ * Used for the Competitive line (APPROVED.competitiveText, Q870) on /team-registration-2027 and
+ * /spring-2027.
+ */
+interface Props {
+  text: string;
+  bold: string;
+}
+const { text, bold } = Astro.props;
+const at = text.indexOf(bold);
+if (bold === '' || at < 0 || text.indexOf(bold, at + 1) >= 0) {
+  throw new Error(`BoldPhrase: "${bold}" must appear exactly once in "${text}"`);
+}
+const before = text.slice(0, at);
+const after = text.slice(at + bold.length);
+---
+{before}<strong>{bold}</strong>{after}
