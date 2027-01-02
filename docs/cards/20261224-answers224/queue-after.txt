@@ -1,0 +1,4 @@
+# The unmerged cards of THIS set and what each waits on (2026-12-24, main at 5eb6eee).
+# Format: set: card id | for | state | waits on
+answers224: NFLLSITECONTACT | one contact address | can start | nothing to build; merged (published) only on the league president's word
+answers224: NFLLSITETEXTSENTRY | league texting | waiting | the carrier's approval; NFLLSITETEXTSLINK (e2e, pull request 42) merged; the words shown to the league president

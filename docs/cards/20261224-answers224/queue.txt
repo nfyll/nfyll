@@ -1,0 +1,3 @@
+# Cards of this set that can start now (2026-12-24, main at 5eb6eee; open card pull requests read: 40, 41, 42).
+# One card per line: path from docs/cards/, then card id. Read beside docs/cards/20261224-e2e/queue.txt (pull request 42).
+20261224-answers224/01-NFLLSITECONTACT.md NFLLSITECONTACT
