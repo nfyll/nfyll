@@ -1,0 +1,5 @@
+# Cards of this folder that can start now (2026-12-24, main at 5eb6eee; open pull requests read: 40, cards only): none.
+# NFLLSITEGETAPP waits on the app being live in both stores (the orchestrator checks the two public store pages and gives
+# the builder the two addresses) and is not open with NFLLSITESCHEDULE (pull request 40: index.astro, schedule.astro).
+# When both hold, the line to start is:
+#   20261224-phoneapp/01-NFLLSITEGETAPP.md NFLLSITEGETAPP
